@@ -1,1064 +1,1044 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="th">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tournament Pairing & Standings Manager</title>
-    <style>
-        :root {
-            --bg: #0f172a;
-            --surface: #1e293b;
-            --surface-alt: #273549;
-            --border: #334155;
-            --text: #f8fafc;
-            --text-muted: #94a3b8;
-            --primary: #3b82f6;
-            --primary-hover: #2563eb;
-            --success: #10b981;
-            --success-bg: rgba(16, 185, 129, 0.14);
-            --warning: #f59e0b;
-            --warning-bg: rgba(245, 158, 11, 0.14);
-            --danger: #ef4444;
-            --danger-bg: rgba(239, 68, 68, 0.14);
-            --radius: 12px;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Tournament Match Maker</title>
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+  <meta name="theme-color" content="#111827" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Match Maker" />
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.5;
-            padding: 24px 16px;
-        }
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&family=Prompt:wght@300;400;500;700;900&family=Science+Gothic:wght@700;900&display=swap"
+    rel="stylesheet" />
 
-        .container {
-            max-width: 1120px;
-            margin: 0 auto;
-        }
+  <style>
+    :root {
+      --bg-dark: #121212;
+      --surface-glass: rgba(255, 255, 255, 0.08);
+      --surface-card: rgba(24, 24, 30, 0.86);
+      --surface-sub: rgba(0, 0, 0, 0.35);
+      --border-glass: rgba(255, 255, 255, 0.16);
+      --text-main: #ffffff;
+      --text-muted: rgba(255, 255, 255, 0.68);
+      --accent-gold: #ffd700;
+      --accent-orange: #f97316;
+      --accent-blue: #2894dd;
+      --accent-red: #ef4444;
+      --accent-green: #10b981;
+    }
 
-        header {
-            margin-bottom: 24px;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 16px;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 16px;
-        }
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: manipulation;
+    }
 
-        header h1 {
-            font-size: 1.65rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-        }
+    body {
+      font-family: 'Prompt', 'Outfit', sans-serif;
+      background: radial-gradient(circle at top, #1f2433 0%, #121212 65%);
+      min-height: 100vh;
+      min-height: 100dvh;
+      color: var(--text-main);
+      padding: env(safe-area-inset-top, 14px) 14px calc(env(safe-area-inset-bottom, 18px) + 20px);
+      overflow-x: hidden;
+    }
 
-        header p {
-            color: var(--text-muted);
-            font-size: 0.92rem;
-        }
+    .app-shell {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
 
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 12px;
-            border-radius: 999px;
-            font-size: 0.82rem;
-            font-weight: 600;
-            background: var(--surface-alt);
-            border: 1px solid var(--border);
-            color: var(--text);
-        }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-glass);
+      border: 1px solid var(--border-glass);
+      border-radius: 22px;
+      padding: 12px 16px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    }
 
-        .grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 20px;
-        }
+    .brand-title {
+      font-family: 'Outfit', 'Prompt', sans-serif;
+      font-size: clamp(18px, 4.8vw, 24px);
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      line-height: 1.15;
+    }
 
-        @media (min-width: 900px) {
-            .grid-main {
-                grid-template-columns: 1.1fr 1.25fr;
-                align-items: start;
-            }
-        }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
 
-        .card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 20px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-        }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
 
-        .card-title {
-            font-size: 1.1rem;
-            font-weight: 700;
-            margin-bottom: 12px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-        }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-family: 'Outfit', 'Prompt', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
+      white-space: nowrap;
+    }
 
-        .rules-box {
-            background: var(--surface-alt);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 12px 14px;
-            font-size: 0.84rem;
-            color: var(--text-muted);
-            margin-bottom: 16px;
-        }
+    .pill-cached {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: #a7f3d0;
+    }
 
-        .rules-box strong {
-            color: var(--text);
-        }
+    .card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 24px;
+      padding: 18px 16px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.42);
+    }
 
-        label {
-            display: block;
-            font-size: 0.88rem;
-            font-weight: 600;
-            margin-bottom: 8px;
-            color: var(--text);
-        }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
 
-        textarea {
-            width: 100%;
-            min-height: 150px;
-            background: var(--bg);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            color: var(--text);
-            padding: 12px;
-            font-family: inherit;
-            font-size: 0.95rem;
-            resize: vertical;
-            margin-bottom: 12px;
-        }
+    .section-title {
+      font-family: 'Outfit', 'Prompt', sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
 
-        textarea:focus {
-            outline: none;
-            border-color: var(--primary);
-        }
+    .rules-note {
+      background: var(--surface-sub);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 11px 13px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
 
-        .btn-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            align-items: center;
-        }
+    .rules-note strong {
+      color: #fff;
+    }
 
-        button {
-            cursor: pointer;
-            border: none;
-            border-radius: 8px;
-            padding: 10px 16px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            transition: background 0.15s, transform 0.05s, opacity 0.15s;
-        }
+    .preset-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
 
-        button:active {
-            transform: translateY(1px);
-        }
+    .preset-chip {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      padding: 7px 12px;
+      border-radius: 14px;
+      font-family: 'Outfit', 'Prompt', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
 
-        button:disabled {
-            opacity: 0.45;
-            cursor: not-allowed;
-        }
+    .preset-chip:active {
+      transform: scale(0.94);
+      background: rgba(255, 215, 0, 0.22);
+      border-color: var(--accent-gold);
+    }
 
-        .btn-primary {
-            background: var(--primary);
-            color: #fff;
-        }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 8px;
+    }
 
-        .btn-primary:hover:not(:disabled) {
-            background: var(--primary-hover);
-        }
+    textarea {
+      width: 100%;
+      min-height: 145px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 18px;
+      color: #fff;
+      padding: 12px 14px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      resize: vertical;
+      user-select: text;
+      -webkit-user-select: text;
+      touch-action: auto;
+      outline: none;
+    }
 
-        .btn-secondary {
-            background: var(--surface-alt);
-            color: var(--text);
-            border: 1px solid var(--border);
-        }
+    textarea:focus {
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 14px rgba(255, 215, 0, 0.2);
+    }
 
-        .btn-secondary:hover:not(:disabled) {
-            background: #324259;
-        }
+    .preview-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
 
-        .btn-success {
-            background: var(--success);
-            color: #052e16;
-        }
+    .preview-bar strong {
+      color: var(--accent-gold);
+    }
 
-        .btn-success:hover:not(:disabled) {
-            filter: brightness(1.08);
-        }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
 
-        .btn-danger {
-            background: var(--danger-bg);
-            color: #fca5a5;
-            border: 1px solid rgba(239, 68, 68, 0.35);
-        }
+    .btn {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 12px 16px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.09);
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.2s ease, opacity 0.2s ease;
+      flex: 1 1 auto;
+      text-align: center;
+    }
 
-        .btn-danger:hover:not(:disabled) {
-            background: rgba(239, 68, 68, 0.25);
-        }
+    .btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
 
-        .preview-strip {
-            margin-top: 12px;
-            font-size: 0.86rem;
-            color: var(--text-muted);
-            display: flex;
-            gap: 16px;
-            flex-wrap: wrap;
-        }
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
 
-        .preview-strip span strong {
-            color: var(--primary);
-        }
+    .btn-gold {
+      background: linear-gradient(135deg, #ffd700, #ffa500);
+      color: #111;
+      border: none;
+    }
 
-        .match-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: rgba(248, 113, 113, 0.4);
+      color: #fca5a5;
+      flex: 0 0 auto;
+    }
 
-        .match-card {
-            background: var(--bg);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 14px;
-        }
+    .resume-box {
+      background: rgba(40, 148, 221, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
 
-        .match-header {
-            font-size: 0.78rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--text-muted);
-            margin-bottom: 10px;
-            display: flex;
-            justify-content: space-between;
-        }
+    .match-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
 
-        .match-players {
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;
-            align-items: center;
-            gap: 10px;
-        }
+    .match-box {
+      background: rgba(0, 0, 0, 0.36);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 12px;
+    }
 
-        .player-pick {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 10px 12px;
-            text-align: left;
-            color: var(--text);
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
+    .match-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Outfit', 'Prompt', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
 
-        .player-pick:hover:not(:disabled) {
-            border-color: var(--primary);
-            background: var(--surface-alt);
-        }
+    .vs-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+    }
 
-        .player-pick.winner {
-            background: var(--success-bg);
-            border-color: var(--success);
-        }
+    .fighter-btn {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 14px;
+      padding: 10px 11px;
+      color: #fff;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
 
-        .player-pick.loser {
-            background: var(--danger-bg);
-            border-color: rgba(239, 68, 68, 0.4);
-            opacity: 0.78;
-        }
+    .fighter-btn:active {
+      transform: scale(0.96);
+    }
 
-        .player-pick .p-name {
-            font-weight: 700;
-            font-size: 0.95rem;
-        }
+    .fighter-btn.winner {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: #34d399;
+    }
 
-        .player-pick .p-meta {
-            font-size: 0.78rem;
-            color: var(--text-muted);
-        }
+    .fighter-btn.loser {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(248, 113, 113, 0.45);
+      opacity: 0.72;
+    }
 
-        .vs-tag {
-            font-weight: 700;
-            font-size: 0.8rem;
-            color: var(--text-muted);
-        }
+    .fighter-name {
+      font-weight: 800;
+      font-size: 14.5px;
+    }
 
-        .bye-card {
-            background: var(--warning-bg);
-            border: 1px solid rgba(245, 158, 11, 0.45);
-            border-radius: 10px;
-            padding: 12px 14px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-        }
+    .fighter-stat {
+      font-family: 'Outfit', 'Prompt', sans-serif;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
 
-        .bye-card strong {
-            color: #fcd34d;
-        }
+    .vs-label {
+      font-family: 'Outfit', sans-serif;
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--accent-gold);
+    }
 
-        .table-wrap {
-            overflow-x: auto;
-        }
+    .bye-box {
+      background: rgba(255, 215, 0, 0.12);
+      border: 1px solid rgba(255, 215, 0, 0.38);
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13.5px;
+    }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.88rem;
-        }
+    .bye-box strong {
+      color: var(--accent-gold);
+    }
 
-        th,
-        td {
-            padding: 10px 8px;
-            text-align: left;
-            border-bottom: 1px solid var(--border);
-            white-space: nowrap;
-        }
+    .tie-banner {
+      background: rgba(40, 148, 221, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      border-radius: 16px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: #e0f2fe;
+      margin-bottom: 12px;
+    }
 
-        th {
-            color: var(--text-muted);
-            font-weight: 600;
-            font-size: 0.76rem;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-        }
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(0, 0, 0, 0.28);
+    }
 
-        tr:hover td {
-            background: rgba(255, 255, 255, 0.02);
-        }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
 
-        .rank-pill {
-            display: inline-block;
-            width: 24px;
-            height: 24px;
-            line-height: 24px;
-            text-align: center;
-            border-radius: 6px;
-            font-weight: 700;
-            font-size: 0.8rem;
-            background: var(--surface-alt);
-        }
+    th,
+    td {
+      padding: 10px 8px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      white-space: nowrap;
+    }
 
-        .rank-1 {
-            background: #eab308;
-            color: #0f172a;
-        }
+    th {
+      font-family: 'Outfit', 'Prompt', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.03);
+    }
 
-        .rank-2 {
-            background: #cbd5e1;
-            color: #0f172a;
-        }
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 12px;
+      font-weight: 900;
+      background: rgba(255, 255, 255, 0.12);
+    }
 
-        .rank-3 {
-            background: #d97706;
-            color: #0f172a;
-        }
+    .r1 { background: #ffd700; color: #111; }
+    .r2 { background: #cbd5e1; color: #111; }
+    .r3 { background: #f97316; color: #111; }
 
-        .winrate-high {
-            color: var(--success);
-            font-weight: 700;
-        }
+    .wr-hi { color: #34d399; font-weight: 800; }
+    .wr-mid { color: #fff; font-weight: 700; }
+    .wr-lo { color: #fca5a5; font-weight: 700; }
 
-        .winrate-mid {
-            color: var(--text);
-            font-weight: 600;
-        }
+    .history-list {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
 
-        .winrate-low {
-            color: #fca5a5;
-            font-weight: 600;
-        }
+    .history-round {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+    }
 
-        .tiebreak-notice {
-            background: rgba(59, 130, 246, 0.12);
-            border: 1px solid rgba(59, 130, 246, 0.35);
-            border-radius: 8px;
-            padding: 10px 12px;
-            margin-bottom: 14px;
-            font-size: 0.83rem;
-            color: #bfdbfe;
-        }
+    .history-round h4 {
+      font-family: 'Outfit', 'Prompt', sans-serif;
+      font-size: 12px;
+      color: var(--accent-gold);
+      margin-bottom: 4px;
+    }
 
-        .history-round {
-            margin-top: 14px;
-            padding-top: 14px;
-            border-top: 1px solid var(--border);
-        }
+    .history-line {
+      padding: 2px 0;
+      color: rgba(255, 255, 255, 0.9);
+    }
 
-        .history-round h4 {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            margin-bottom: 8px;
-        }
-
-        .history-item {
-            font-size: 0.85rem;
-            padding: 4px 0;
-            color: var(--text);
-        }
-
-        .hidden {
-            display: none !important;
-        }
-    </style>
+    .hidden {
+      display: none !important;
+    }
+  </style>
 </head>
+<body oncontextmenu="return false;">
+  <div class="app-shell">
+    <div class="top-bar">
+      <div>
+        <div class="brand-title">MATCH MAKER</div>
+        <div class="brand-sub">Tournament Rounds, W-L-B &amp; OMW%</div>
+      </div>
+      <div class="top-actions">
+        <span id="cachePill" class="pill pill-cached hidden">Cached</span>
+        <span id="statusPill" class="pill">Setup</span>
+      </div>
+    </div>
 
-<body>
-    <div class="container">
-        <header>
-            <div>
-                <h1>Tournament Pairing & Standings</h1>
-                <p>Swiss-style round matching, W-L-B leaderboard & Opponent Match Win (OMW%) tiebreakers</p>
-            </div>
-            <div id="statusBadge" class="badge">Setup Mode</div>
-        </header>
+    <!-- Setup View -->
+    <section id="setupView" class="card">
+      <div class="section-head">
+        <div class="section-title">PLAYERS SETUP</div>
+        <div class="preset-row">
+          <button type="button" class="preset-chip" onclick="fillPreset(5)">5</button>
+          <button type="button" class="preset-chip" onclick="fillPreset(8)">8</button>
+          <button type="button" class="preset-chip" onclick="fillPreset(12)">12</button>
+        </div>
+      </div>
 
-        <!-- SETUP SECTION -->
-        <section id="setupSection" class="card">
-            <div class="card-title">
-                <span>1. Configure Players</span>
-                <div class="btn-row">
-                    <button type="button" class="btn-secondary" onclick="fillSample(5)">5 Players</button>
-                    <button type="button" class="btn-secondary" onclick="fillSample(8)">8 Players</button>
-                    <button type="button" class="btn-secondary" onclick="fillSample(12)">12 Players</button>
-                </div>
-            </div>
+      <div id="resumeBanner" class="resume-box hidden">
+        <span id="resumeText">Found saved tournament in cache.</span>
+        <div class="preset-row">
+          <button type="button" class="btn btn-gold" style="padding:8px 12px;font-size:12px;" onclick="initFromCacheOnLoad()">Resume</button>
+          <button type="button" class="btn btn-danger" style="padding:8px 12px;font-size:12px;" onclick="discardCache()">Clear</button>
+        </div>
+      </div>
 
-            <div class="rules-box">
-                <strong>Tournament Rules:</strong>
-                Rounds = <code>Math.ceil(Math.log2(playerCount))</code> &bull;
-                <strong>Round 1:</strong> Random pairings &bull;
-                <strong>Round 2+:</strong> Ordered High-to-Low by Leaderboard &bull;
-                <strong>Scoring:</strong> Win = <code>2</code>, Win by Defeat (Bye) = <code>1</code>, Loss =
-                <code>0</code> &bull;
-                <strong>Byes:</strong> Award <code>+1</code> score and <code>+1 B</code>, and do <strong>not</strong>
-                affect Matches Played or Winrate &bull;
-                <strong>Top Tiebreaker:</strong> Tied top players with equal W-L-B and equal OMW% or Winrate are
-                randomly re-ordered before starting.
-            </div>
+      <div class="rules-note">
+        <strong>Rounds:</strong> <code>Math.ceil(Math.log2(N))</code> &bull;
+        <strong>R1:</strong> Random &bull;
+        <strong>R2+:</strong> Leaderboard &bull;
+        <strong>Pts:</strong> Win = <code>2</code>, Bye = <code>1</code> (no MP/WR impact), Loss = <code>0</code>.
+        Top ties with equal OMW% or WR% randomize before starting.
+      </div>
 
-            <label for="playerInput">Enter Player Names (one per line or comma-separated):</label>
-            <textarea id="playerInput" placeholder="Alice&#10;Bob&#10;Charlie&#10;David&#10;Eve">Alice
+      <label for="playerNamesInput">Player Names (one per line or comma-separated)</label>
+      <textarea id="playerNamesInput">Alice
 Bob
 Charlie
 David
 Eve</textarea>
 
-            <div class="btn-row">
-                <button type="button" class="btn-primary" onclick="startTournament()">Start Tournament</button>
-            </div>
+      <div id="setupPreview" class="preview-bar"></div>
 
-            <div class="preview-strip" id="setupPreview"></div>
-        </section>
+      <div class="btn-row">
+        <button type="button" class="btn btn-gold" onclick="startTournament()">Start Tournament</button>
+      </div>
+    </section>
 
-        <!-- ACTIVE TOURNAMENT SECTION -->
-        <section id="tournamentSection" class="grid grid-main hidden">
-            <!-- LEFT COLUMN: CURRENT ROUND -->
-            <div class="card">
-                <div class="card-title">
-                    <span id="roundHeading">Round 1</span>
-                    <span id="roundProgressBadge" class="badge">0 / 0 Decided</span>
-                </div>
+    <!-- Active Tournament View -->
+    <section id="tournamentView" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card">
+        <div class="section-head">
+          <div id="roundTitle" class="section-title">Round 1</div>
+          <span id="roundProgress" class="pill">0 / 0</span>
+        </div>
 
-                <p id="roundSubtext" style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px;">
-                    Click the winning player in each match to record the result.
-                </p>
+        <div id="roundDesc" class="rules-note" style="margin-bottom:12px;">
+          Tap a player card to record match win (+2 pts).
+        </div>
 
-                <div id="matchesContainer" class="match-list"></div>
+        <div id="matchesList" class="match-stack"></div>
 
-                <div class="btn-row" style="margin-top: 18px;">
-                    <button type="button" id="simulateRoundBtn" class="btn-secondary" onclick="simulateCurrentRound()">
-                        Simulate Remaining Matches
-                    </button>
-                    <button type="button" id="nextRoundBtn" class="btn-primary" onclick="advanceRound()" disabled>
-                        Next Round &rarr;
-                    </button>
-                    <button type="button" id="simulateAllBtn" class="btn-success" onclick="simulateEntireTournament()">
-                        Simulate All Rounds
-                    </button>
-                </div>
+        <div class="btn-row">
+          <button type="button" id="nextRoundBtn" class="btn btn-gold" onclick="nextRound()" disabled>Next Round</button>
+        </div>
 
-                <div id="historyContainer"></div>
-            </div>
+        <div id="historyList" class="history-list hidden"></div>
+      </div>
 
-            <!-- RIGHT COLUMN: STANDINGS -->
-            <div class="card">
-                <div class="card-title">
-                    <span>Overall Leaderboard</span>
-                    <button type="button" class="btn-danger" onclick="resetTournament()">Reset</button>
-                </div>
+      <div class="card">
+        <div class="section-head">
+          <div class="section-title">LEADERBOARD</div>
+          <button type="button" class="btn btn-danger" style="padding:8px 12px;font-size:12px;" onclick="resetTournament()">New / Reset</button>
+        </div>
 
-                <div class="rules-box" style="margin-bottom: 14px; font-size: 0.8rem;">
-                    <strong>Ranking Order:</strong>
-                    1. <strong>W-L-B</strong> (Points: <code>2W + 1B</code>, then Wins, then fewest Losses) &rarr;
-                    2. <strong>OMW%</strong> (Average Opponent Match Win %) &rarr;
-                    3. <strong>WR%</strong> (Opponent-scaled Winrate based only on actual matches played; Byes
-                    excluded).
-                    If top players tie with equal OMW% or WR%, they are randomly shuffled before starting.
-                </div>
+        <div id="tieBanner" class="tie-banner hidden"></div>
 
-                <div id="tiebreakNotice" class="tiebreak-notice hidden"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Player</th>
+                <th>W-L-B</th>
+                <th>Pts</th>
+                <th>MP</th>
+                <th>OMW%</th>
+                <th>WR%</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboardBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
 
-                <div class="table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>#</th>
-                                <th>Player</th>
-                                <th>W-L-B</th>
-                                <th>Pts</th>
-                                <th>MP</th>
-                                <th>OMW%</th>
-                                <th>WR%</th>
-                            </tr>
-                        </thead>
-                        <tbody id="standingsBody"></tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-    </div>
+  <script>
+    const CACHE_KEY = "matchmaker_pwa_cache_v1";
 
-    <script>
-        const state = {
-            players: [],
-            totalRounds: 0,
-            currentRound: 0,
-            currentMatches: [],
-            history: [],
-            completed: false,
-            lastTopTieShuffleNames: []
-        };
+    const tour = {
+      active: false,
+      players: [],
+      totalRounds: 0,
+      round: 0,
+      matches: [],
+      history: [],
+      finished: false,
+      topTieNames: []
+    };
 
-        function parsePlayerNames(raw) {
-            return raw
-                .split(/[\n,]+/)
-                .map(name => name.trim())
-                .filter(Boolean);
+    function saveCache() {
+      if (!tour.active) return;
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify(tour));
+        document.getElementById("cachePill").classList.remove("hidden");
+      } catch (e) {
+        console.warn("Cache save failed:", e);
+      }
+    }
+
+    function readCache() {
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.active || !Array.isArray(parsed.players) || parsed.players.length < 2) {
+          return null;
         }
+        return parsed;
+      } catch (e) {
+        return null;
+      }
+    }
 
-        function calculateRoundCount(playerCount) {
-            if (playerCount <= 1) return 1;
-            return Math.ceil(Math.log2(playerCount));
-        }
+    function discardCache() {
+      try {
+        localStorage.removeItem(CACHE_KEY);
+      } catch (e) {}
+      document.getElementById("cachePill").classList.add("hidden");
+      document.getElementById("resumeBanner").classList.add("hidden");
+    }
 
-        function updateSetupPreview() {
-            const names = parsePlayerNames(document.getElementById("playerInput").value);
-            const count = names.length;
-            const preview = document.getElementById("setupPreview");
+    function applyCache(saved) {
+      tour.active = true;
+      tour.players = saved.players;
+      tour.totalRounds = saved.totalRounds;
+      tour.round = saved.round;
+      tour.matches = saved.matches || [];
+      tour.history = saved.history || [];
+      tour.finished = Boolean(saved.finished);
+      tour.topTieNames = saved.topTieNames || [];
 
-            if (count < 2) {
-                preview.innerHTML = `<span style="color:#fca5a5;">Enter at least 2 players to start.</span>`;
-                return;
-            }
+      recomputeStats();
+      document.getElementById("setupView").classList.add("hidden");
+      document.getElementById("tournamentView").classList.remove("hidden");
+      document.getElementById("cachePill").classList.remove("hidden");
+      renderAll();
+    }
 
-            const rounds = calculateRoundCount(count);
-            const hasBye = count % 2 === 1 ? "Yes (+1 pt, no impact on MP or WR%)" : "No (Even pairing)";
-            preview.innerHTML = `
-        <span>Players: <strong>${count}</strong></span>
-        <span>Total Rounds: <strong>${rounds}</strong></span>
-        <span>Win by Defeat (Bye): <strong>${hasBye}</strong></span>
+    function initFromCacheOnLoad() {
+      const saved = readCache();
+      if (!saved) {
+        document.getElementById("resumeBanner").classList.add("hidden");
+        return;
+      }
+      applyCache(saved);
+    }
+
+    function parseNames(raw) {
+      return raw.split(/[\n,]+/).map(s => s.trim()).filter(Boolean);
+    }
+
+    function calcRounds(n) {
+      return n <= 1 ? 1 : Math.ceil(Math.log2(n));
+    }
+
+    function updatePreview() {
+      const names = parseNames(document.getElementById("playerNamesInput").value);
+      const el = document.getElementById("setupPreview");
+      if (names.length < 2) {
+        el.innerHTML = `<span style="color:#fca5a5;">Enter at least 2 players.</span>`;
+        return;
+      }
+      const r = calcRounds(names.length);
+      const bye = names.length % 2 === 1 ? "Yes (+1 pt)" : "No";
+      el.innerHTML = `
+        <span>Players: <strong>${names.length}</strong></span>
+        <span>Rounds: <strong>${r}</strong></span>
+        <span>Bye: <strong>${bye}</strong></span>
       `;
+    }
+
+    document.getElementById("playerNamesInput").addEventListener("input", updatePreview);
+    updatePreview();
+
+    function fillPreset(count) {
+      const pool = ["Alice", "Bob", "Charlie", "David", "Eve", "Frank", "Grace", "Heidi", "Ivan", "Judy", "Kevin", "Laura"];
+      document.getElementById("playerNamesInput").value = Array.from({ length: count }, (_, i) => pool[i] || `Player ${i + 1}`).join("\n");
+      updatePreview();
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startTournament() {
+      const names = parseNames(document.getElementById("playerNamesInput").value);
+      if (names.length < 2) return;
+
+      tour.active = true;
+      tour.players = names.map((name, idx) => ({
+        id: idx + 1,
+        name,
+        score: 0,
+        wins: 0,
+        losses: 0,
+        byeWins: 0,
+        matchesPlayed: 0,
+        records: [],
+        omw: 0,
+        winrate: 0
+      }));
+      tour.totalRounds = calcRounds(tour.players.length);
+      tour.round = 0;
+      tour.matches = [];
+      tour.history = [];
+      tour.finished = false;
+      tour.topTieNames = [];
+
+      document.getElementById("setupView").classList.add("hidden");
+      document.getElementById("tournamentView").classList.remove("hidden");
+      buildRound();
+    }
+
+    function resetTournament() {
+      tour.active = false;
+      tour.players = [];
+      tour.totalRounds = 0;
+      tour.round = 0;
+      tour.matches = [];
+      tour.history = [];
+      tour.finished = false;
+      tour.topTieNames = [];
+
+      discardCache();
+      document.getElementById("tournamentView").classList.add("hidden");
+      document.getElementById("setupView").classList.remove("hidden");
+      document.getElementById("statusPill").textContent = "Setup";
+      updatePreview();
+    }
+
+    function sameWLB(a, b) {
+      return a.score === b.score && a.wins === b.wins && a.losses === b.losses && a.byeWins === b.byeWins;
+    }
+
+    function getSortedPlayers(shuffleTopTies = false) {
+      const sorted = [...tour.players].sort((a, b) => {
+        if (b.score !== a.score) return b.score - a.score;
+        if (b.wins !== a.wins) return b.wins - a.wins;
+        if (a.losses !== b.losses) return a.losses - b.losses;
+        if (b.byeWins !== a.byeWins) return b.byeWins - a.byeWins;
+        if (b.omw !== a.omw) return b.omw - a.omw;
+        if (b.winrate !== a.winrate) return b.winrate - a.winrate;
+        return a.id - b.id;
+      });
+
+      if (!shuffleTopTies || sorted.length < 2) return sorted;
+
+      const topTier = sorted.filter(p => sameWLB(p, sorted[0]));
+      if (topTier.length >= 2) {
+        const tied = topTier.filter(p => p.omw === topTier[0].omw || p.winrate === topTier[0].winrate);
+        if (tied.length >= 2) {
+          const picked = shuffle(tied);
+          tour.topTieNames = picked.map(p => p.name);
+          const pickedIds = new Set(picked.map(p => p.id));
+          return [...picked, ...sorted.filter(p => !pickedIds.has(p.id))];
         }
+      }
+      tour.topTieNames = [];
+      return sorted;
+    }
 
-        document.getElementById("playerInput").addEventListener("input", updateSetupPreview);
-        updateSetupPreview();
+    function buildRound() {
+      tour.round += 1;
+      const ordered = tour.round === 1
+        ? ((tour.topTieNames = []), shuffle(tour.players))
+        : getSortedPlayers(true);
 
-        function fillSample(count) {
-            const sampleNames = [
-                "Alice", "Bob", "Charlie", "David", "Eve", "Frank",
-                "Grace", "Heidi", "Ivan", "Judy", "Kevin", "Laura"
-            ];
-            const list = Array.from({ length: count }, (_, i) => sampleNames[i] || `Player ${i + 1}`);
-            document.getElementById("playerInput").value = list.join("\n");
-            updateSetupPreview();
+      const roundMatches = [];
+      const pairs = Math.floor(ordered.length / 2);
+
+      for (let i = 0; i < pairs; i++) {
+        roundMatches.push({
+          id: i + 1,
+          type: "match",
+          p1: ordered[i * 2].id,
+          p2: ordered[i * 2 + 1].id,
+          winnerId: null
+        });
+      }
+
+      if (ordered.length % 2 === 1) {
+        const byeP = ordered[ordered.length - 1];
+        byeP.score += 1;
+        byeP.byeWins += 1;
+        roundMatches.push({ id: pairs + 1, type: "bye", pid: byeP.id });
+      }
+
+      tour.matches = roundMatches;
+      recomputeStats();
+      saveCache();
+      renderAll();
+    }
+
+    function findPlayer(id) {
+      return tour.players.find(p => p.id === id);
+    }
+
+    function pickWinner(idx, winnerId) {
+      const m = tour.matches[idx];
+      if (!m || m.type !== "match") return;
+      const p1 = findPlayer(m.p1);
+      const p2 = findPlayer(m.p2);
+
+      if (m.winnerId !== null) {
+        if (m.winnerId === winnerId) return;
+        const prevW = findPlayer(m.winnerId);
+        const prevL = prevW.id === p1.id ? p2 : p1;
+        prevW.score -= 2;
+        prevW.wins -= 1;
+        prevW.matchesPlayed -= 1;
+        prevW.records.pop();
+        prevL.losses -= 1;
+        prevL.matchesPlayed -= 1;
+        prevL.records.pop();
+      }
+
+      m.winnerId = winnerId;
+      const w = findPlayer(winnerId);
+      const l = w.id === p1.id ? p2 : p1;
+
+      w.score += 2;
+      w.wins += 1;
+      w.matchesPlayed += 1;
+      w.records.push({ oppId: l.id, won: true });
+
+      l.losses += 1;
+      l.matchesPlayed += 1;
+      l.records.push({ oppId: w.id, won: false });
+
+      recomputeStats();
+      saveCache();
+      renderAll();
+    }
+
+    function recomputeStats() {
+      const basePct = new Map();
+      for (const p of tour.players) {
+        basePct.set(p.id, p.matchesPlayed > 0 ? (p.wins / p.matchesPlayed) * 100 : 0);
+      }
+
+      for (const p of tour.players) {
+        if (p.records.length === 0) {
+          p.omw = 0;
+        } else {
+          const sum = p.records.reduce((acc, r) => acc + (basePct.get(r.oppId) ?? 0), 0);
+          p.omw = Number((sum / p.records.length).toFixed(2));
         }
+      }
 
-        function shuffleArray(list) {
-            const arr = [...list];
-            for (let i = arr.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [arr[i], arr[j]] = [arr[j], arr[i]];
-            }
-            return arr;
-        }
-
-        function startTournament() {
-            const names = parsePlayerNames(document.getElementById("playerInput").value);
-            if (names.length < 2) {
-                alert("Please enter at least 2 players.");
-                return;
-            }
-
-            state.players = names.map((name, idx) => ({
-                id: idx + 1,
-                name,
-                score: 0,
-                wins: 0,
-                losses: 0,
-                byeWins: 0,
-                matchesPlayed: 0,
-                matchRecords: [], // { opponentId, won }
-                omw: 0,
-                winrate: 0
-            }));
-
-            state.totalRounds = calculateRoundCount(state.players.length);
-            state.currentRound = 0;
-            state.currentMatches = [];
-            state.history = [];
-            state.completed = false;
-            state.lastTopTieShuffleNames = [];
-
-            document.getElementById("setupSection").classList.add("hidden");
-            document.getElementById("tournamentSection").classList.remove("hidden");
-
-            generateNextRound();
-        }
-
-        function resetTournament() {
-            document.getElementById("setupSection").classList.remove("hidden");
-            document.getElementById("tournamentSection").classList.add("hidden");
-            document.getElementById("statusBadge").textContent = "Setup Mode";
-            updateSetupPreview();
-        }
-
-        function generateNextRound() {
-            state.currentRound += 1;
-
-            let orderedPlayers;
-            if (state.currentRound === 1) {
-                state.lastTopTieShuffleNames = [];
-                orderedPlayers = shuffleArray(state.players);
+      const wrMap = new Map(basePct);
+      for (let step = 0; step < 15; step++) {
+        const nextMap = new Map();
+        for (const p of tour.players) {
+          if (p.matchesPlayed === 0) {
+            nextMap.set(p.id, 0);
+            continue;
+          }
+          const selfWR = wrMap.get(p.id);
+          let pts = 0;
+          for (const r of p.records) {
+            const oppWR = wrMap.get(r.oppId) ?? 0;
+            if (r.won) {
+              pts += 100 + (oppWR > selfWR ? 0.5 * (oppWR - selfWR) : 0);
             } else {
-                // Randomize tied top players with equal OMW% or WR% before starting the round
-                orderedPlayers = getSortedStandings({ randomizeTopTies: true });
+              pts += 0 - (oppWR < selfWR ? 0.5 * (selfWR - oppWR) : 0);
             }
-
-            const matches = [];
-            const pairCount = Math.floor(orderedPlayers.length / 2);
-
-            for (let i = 0; i < pairCount; i++) {
-                const p1 = orderedPlayers[i * 2];
-                const p2 = orderedPlayers[i * 2 + 1];
-                matches.push({
-                    id: i + 1,
-                    type: "match",
-                    player1Id: p1.id,
-                    player2Id: p2.id,
-                    winnerId: null
-                });
-            }
-
-            // Odd player gets Win by Defeat (+1 score, +1 byeWins; does NOT affect matchesPlayed or winrate)
-            if (orderedPlayers.length % 2 === 1) {
-                const byePlayer = orderedPlayers[orderedPlayers.length - 1];
-                byePlayer.score += 1;
-                byePlayer.byeWins += 1;
-
-                matches.push({
-                    id: pairCount + 1,
-                    type: "bye",
-                    playerId: byePlayer.id
-                });
-            }
-
-            state.currentMatches = matches;
-            recalculateMetrics();
-            renderAll();
+          }
+          nextMap.set(p.id, pts / p.matchesPlayed);
         }
+        for (const [k, v] of nextMap.entries()) wrMap.set(k, v);
+      }
 
-        function getPlayerById(id) {
-            return state.players.find(p => p.id === id);
-        }
+      for (const p of tour.players) {
+        p.winrate = Number((wrMap.get(p.id) ?? 0).toFixed(2));
+      }
+    }
 
-        function recordMatchWinner(matchIndex, chosenWinnerId) {
-            const match = state.currentMatches[matchIndex];
-            if (!match || match.type !== "match") return;
+    function nextRound() {
+      if (tour.matches.some(m => m.type === "match" && m.winnerId === null)) return;
 
-            const p1 = getPlayerById(match.player1Id);
-            const p2 = getPlayerById(match.player2Id);
+      tour.history.push({
+        round: tour.round,
+        items: tour.matches.map(m => {
+          if (m.type === "bye") return { bye: true, name: findPlayer(m.pid).name };
+          const w = findPlayer(m.winnerId);
+          const l = findPlayer(m.winnerId === m.p1 ? m.p2 : m.p1);
+          return { bye: false, winner: w.name, loser: l.name };
+        })
+      });
 
-            if (match.winnerId !== null) {
-                if (match.winnerId === chosenWinnerId) return;
-                const prevWinner = getPlayerById(match.winnerId);
-                const prevLoser = prevWinner.id === p1.id ? p2 : p1;
+      if (tour.round >= tour.totalRounds) {
+        tour.finished = true;
+        saveCache();
+        renderAll();
+      } else {
+        buildRound();
+      }
+    }
 
-                prevWinner.score -= 2;
-                prevWinner.wins -= 1;
-                prevWinner.matchesPlayed -= 1;
-                prevWinner.matchRecords.pop();
+    function renderAll() {
+      const statusPill = document.getElementById("statusPill");
+      statusPill.textContent = tour.finished
+        ? `Done (${tour.totalRounds}R)`
+        : `R${tour.round}/${tour.totalRounds}`;
 
-                prevLoser.losses -= 1;
-                prevLoser.matchesPlayed -= 1;
-                prevLoser.matchRecords.pop();
-            }
+      renderMatches();
+      renderLeaderboard();
+      renderHistory();
+    }
 
-            match.winnerId = chosenWinnerId;
-            const winner = getPlayerById(chosenWinnerId);
-            const loser = winner.id === p1.id ? p2 : p1;
+    function renderMatches() {
+      const title = document.getElementById("roundTitle");
+      const prog = document.getElementById("roundProgress");
+      const desc = document.getElementById("roundDesc");
+      const list = document.getElementById("matchesList");
+      const nextBtn = document.getElementById("nextRoundBtn");
 
-            winner.score += 2;
-            winner.wins += 1;
-            winner.matchesPlayed += 1;
-            winner.matchRecords.push({ opponentId: loser.id, won: true });
+      if (tour.finished) {
+        const champ = getSortedPlayers()[0];
+        title.textContent = "FINAL STANDINGS";
+        prog.textContent = "Completed";
+        desc.innerHTML = `Winner: <strong>${esc(champ.name)}</strong> (${champ.wins}-${champ.losses}-${champ.byeWins} &bull; ${champ.score} pts &bull; OMW ${champ.omw.toFixed(2)}%)`;
+        list.innerHTML = "";
+        nextBtn.disabled = true;
+        return;
+      }
 
-            loser.score += 0;
-            loser.losses += 1;
-            loser.matchesPlayed += 1;
-            loser.matchRecords.push({ opponentId: winner.id, won: false });
+      title.textContent = tour.round === 1 ? "ROUND 1 (RANDOM)" : `ROUND ${tour.round}`;
+      const reg = tour.matches.filter(m => m.type === "match");
+      const done = reg.filter(m => m.winnerId !== null).length;
+      prog.textContent = `${done} / ${reg.length}`;
+      desc.textContent = "Tap a player card to record match win (+2 pts).";
+      nextBtn.disabled = done < reg.length;
+      nextBtn.textContent = tour.round === tour.totalRounds ? "Finish" : "Next Round";
 
-            recalculateMetrics();
-            renderAll();
-        }
-
-        function recalculateMetrics() {
-            const rawMatchWinPct = new Map();
-            for (const p of state.players) {
-                const pct = p.matchesPlayed > 0
-                    ? (p.wins / p.matchesPlayed) * 100
-                    : 0;
-                rawMatchWinPct.set(p.id, pct);
-            }
-
-            for (const p of state.players) {
-                if (p.matchRecords.length === 0) {
-                    p.omw = 0;
-                } else {
-                    const sumOpp = p.matchRecords.reduce(
-                        (acc, rec) => acc + (rawMatchWinPct.get(rec.opponentId) ?? 0),
-                        0
-                    );
-                    p.omw = Number((sumOpp / p.matchRecords.length).toFixed(2));
-                }
-            }
-
-            const currentWR = new Map();
-            for (const p of state.players) {
-                if (p.matchesPlayed === 0) {
-                    currentWR.set(p.id, 0);
-                } else {
-                    currentWR.set(p.id, (p.wins / p.matchesPlayed) * 100);
-                }
-            }
-
-            for (let iter = 0; iter < 15; iter++) {
-                const nextWR = new Map();
-                for (const p of state.players) {
-                    if (p.matchesPlayed === 0) {
-                        nextWR.set(p.id, 0);
-                        continue;
-                    }
-
-                    const selfWR = currentWR.get(p.id);
-                    let totalPoints = 0;
-
-                    for (const rec of p.matchRecords) {
-                        const oppWR = currentWR.get(rec.opponentId) ?? 0;
-                        if (rec.won) {
-                            const bonus = oppWR > selfWR ? 0.5 * (oppWR - selfWR) : 0;
-                            totalPoints += 100 + bonus;
-                        } else {
-                            const penalty = oppWR < selfWR ? 0.5 * (selfWR - oppWR) : 0;
-                            totalPoints += 0 - penalty;
-                        }
-                    }
-
-                    nextWR.set(p.id, totalPoints / p.matchesPlayed);
-                }
-
-                for (const [id, val] of nextWR.entries()) {
-                    currentWR.set(id, val);
-                }
-            }
-
-            for (const p of state.players) {
-                p.winrate = Number((currentWR.get(p.id) ?? 0).toFixed(2));
-            }
-        }
-
-        function hasSameWLB(a, b) {
-            return (
-                a.score === b.score &&
-                a.wins === b.wins &&
-                a.losses === b.losses &&
-                a.byeWins === b.byeWins
-            );
-        }
-
-        /**
-         * Overall Leaderboard Sorting:
-         * 1. W-L-B Record (Score, Wins, fewest Losses, Byes)
-         * 2. Opponent Match Win % (OMW%)
-         * 3. Opponent-Scaled Winrate (WR%)
-         *
-         * When `randomizeTopTies` is true (before starting a round), any top group
-         * sharing the #1 W-L-B record whose OMW% or WR% is tied is randomly shuffled.
-         */
-        function getSortedStandings({ randomizeTopTies = false } = {}) {
-            const sorted = [...state.players].sort((a, b) => {
-                if (b.score !== a.score) return b.score - a.score;
-                if (b.wins !== a.wins) return b.wins - a.wins;
-                if (a.losses !== b.losses) return a.losses - b.losses;
-                if (b.byeWins !== a.byeWins) return b.byeWins - a.byeWins;
-                if (b.omw !== a.omw) return b.omw - a.omw;
-                if (b.winrate !== a.winrate) return b.winrate - a.winrate;
-                return a.id - b.id;
-            });
-
-            if (!randomizeTopTies || sorted.length < 2) {
-                return sorted;
-            }
-
-            // Identify top-tier players sharing the highest W-L-B record
-            const topLeader = sorted[0];
-            const topTier = sorted.filter(p => hasSameWLB(p, topLeader));
-
-            if (topTier.length >= 2) {
-                const bestTop = topTier[0];
-                const tiedTopPlayers = topTier.filter(
-                    p => p.omw === bestTop.omw || p.winrate === bestTop.winrate
-                );
-
-                if (tiedTopPlayers.length >= 2) {
-                    const shuffledTop = shuffleArray(tiedTopPlayers);
-                    state.lastTopTieShuffleNames = shuffledTop.map(p => p.name);
-
-                    // Place shuffled top-tied players at the front in their new random order
-                    const tiedIds = new Set(shuffledTop.map(p => p.id));
-                    const remaining = sorted.filter(p => !tiedIds.has(p.id));
-                    return [...shuffledTop, ...remaining];
-                }
-            }
-
-            state.lastTopTieShuffleNames = [];
-            return sorted;
-        }
-
-        function simulateCurrentRound() {
-            state.currentMatches.forEach((match, idx) => {
-                if (match.type === "match" && match.winnerId === null) {
-                    const winnerId = Math.random() < 0.5 ? match.player1Id : match.player2Id;
-                    recordMatchWinner(idx, winnerId);
-                }
-            });
-        }
-
-        function advanceRound() {
-            const undecided = state.currentMatches.some(m => m.type === "match" && m.winnerId === null);
-            if (undecided) return;
-
-            state.history.push({
-                round: state.currentRound,
-                matches: state.currentMatches.map(m => {
-                    if (m.type === "bye") {
-                        return { type: "bye", playerName: getPlayerById(m.playerId).name };
-                    }
-                    const p1 = getPlayerById(m.player1Id);
-                    const p2 = getPlayerById(m.player2Id);
-                    const winner = getPlayerById(m.winnerId);
-                    return {
-                        type: "match",
-                        p1Name: p1.name,
-                        p2Name: p2.name,
-                        winnerName: winner.name
-                    };
-                })
-            });
-
-            if (state.currentRound >= state.totalRounds) {
-                state.completed = true;
-                renderAll();
-            } else {
-                generateNextRound();
-            }
-        }
-
-        function simulateEntireTournament() {
-            while (!state.completed) {
-                simulateCurrentRound();
-                advanceRound();
-            }
-        }
-
-        function renderAll() {
-            renderStatus();
-            renderMatches();
-            renderStandings();
-            renderHistory();
-        }
-
-        function renderStatus() {
-            const badge = document.getElementById("statusBadge");
-            if (state.completed) {
-                badge.textContent = `Tournament Complete (${state.totalRounds} Rounds)`;
-                badge.style.borderColor = "var(--success)";
-                badge.style.color = "var(--success)";
-            } else {
-                badge.textContent = `Round ${state.currentRound} of ${state.totalRounds}`;
-                badge.style.borderColor = "var(--primary)";
-                badge.style.color = "var(--text)";
-            }
-        }
-
-        function renderMatches() {
-            const heading = document.getElementById("roundHeading");
-            const progressBadge = document.getElementById("roundProgressBadge");
-            const subtext = document.getElementById("roundSubtext");
-            const container = document.getElementById("matchesContainer");
-            const nextBtn = document.getElementById("nextRoundBtn");
-            const simRoundBtn = document.getElementById("simulateRoundBtn");
-            const simAllBtn = document.getElementById("simulateAllBtn");
-
-            if (state.completed) {
-                const sorted = getSortedStandings();
-                const champion = sorted[0];
-                heading.textContent = "Final Results";
-                progressBadge.textContent = "Completed";
-                subtext.innerHTML = `Champion: <strong style="color:var(--success);">${escapeHtml(champion.name)}</strong> (${champion.wins}-${champion.losses}-${champion.byeWins} W-L-B &bull; ${champion.score} pts &bull; ${champion.omw.toFixed(2)}% OMW)`;
-                container.innerHTML = "";
-                nextBtn.disabled = true;
-                simRoundBtn.disabled = true;
-                simAllBtn.disabled = true;
-                return;
-            }
-
-            heading.textContent = state.currentRound === 1
-                ? `Round 1 (Random Pairings)`
-                : `Round ${state.currentRound} (Seeded by W-L-B, OMW% & WR%)`;
-
-            const regularMatches = state.currentMatches.filter(m => m.type === "match");
-            const decidedCount = regularMatches.filter(m => m.winnerId !== null).length;
-            progressBadge.textContent = `${decidedCount} / ${regularMatches.length} Decided`;
-
-            subtext.textContent = "Click the winning player in each match to record the result (+2 pts).";
-            nextBtn.textContent = state.currentRound === state.totalRounds ? "Finish Tournament" : "Next Round →";
-            nextBtn.disabled = decidedCount < regularMatches.length;
-            simRoundBtn.disabled = decidedCount === regularMatches.length;
-            simAllBtn.disabled = false;
-
-            container.innerHTML = state.currentMatches.map((match, idx) => {
-                if (match.type === "bye") {
-                    const p = getPlayerById(match.playerId);
-                    return `
-            <div class="bye-card">
-              <div>
-                <strong>${escapeHtml(p.name)}</strong> &mdash; Win by Defeat (Bye)
-              </div>
-              <span class="badge">+1 Score &bull; No MP/WR</span>
+      list.innerHTML = tour.matches.map((m, idx) => {
+        if (m.type === "bye") {
+          const p = findPlayer(m.pid);
+          return `
+            <div class="bye-box">
+              <div><strong>${esc(p.name)}</strong> &mdash; Win by Defeat</div>
+              <span class="pill">+1 Pt</span>
             </div>
           `;
-                }
-
-                const p1 = getPlayerById(match.player1Id);
-                const p2 = getPlayerById(match.player2Id);
-                const p1Class = match.winnerId === null ? "" : (match.winnerId === p1.id ? "winner" : "loser");
-                const p2Class = match.winnerId === null ? "" : (match.winnerId === p2.id ? "winner" : "loser");
-
-                return `
-          <div class="match-card">
-            <div class="match-header">
-              <span>Match #${match.id}</span>
-              <span>${match.winnerId ? "Winner Recorded" : "Select Winner"}</span>
+        }
+        const p1 = findPlayer(m.p1);
+        const p2 = findPlayer(m.p2);
+        const c1 = m.winnerId === null ? "" : (m.winnerId === p1.id ? "winner" : "loser");
+        const c2 = m.winnerId === null ? "" : (m.winnerId === p2.id ? "winner" : "loser");
+        return `
+          <div class="match-box">
+            <div class="match-meta">
+              <span>Match #${m.id}</span>
+              <span>${m.winnerId ? "Recorded" : "Pick Winner"}</span>
             </div>
-            <div class="match-players">
-              <button type="button" class="player-pick ${p1Class}" onclick="recordMatchWinner(${idx}, ${p1.id})">
-                <span class="p-name">${escapeHtml(p1.name)}</span>
-                <span class="p-meta">${p1.wins}-${p1.losses}-${p1.byeWins} &bull; OMW: ${p1.omw.toFixed(1)}%</span>
+            <div class="vs-grid">
+              <button type="button" class="fighter-btn ${c1}" onclick="pickWinner(${idx}, ${p1.id})">
+                <span class="fighter-name">${esc(p1.name)}</span>
+                <span class="fighter-stat">${p1.wins}-${p1.losses}-${p1.byeWins} &bull; OMW ${p1.omw.toFixed(1)}%</span>
               </button>
-              <span class="vs-tag">VS</span>
-              <button type="button" class="player-pick ${p2Class}" onclick="recordMatchWinner(${idx}, ${p2.id})">
-                <span class="p-name">${escapeHtml(p2.name)}</span>
-                <span class="p-meta">${p2.wins}-${p2.losses}-${p2.byeWins} &bull; OMW: ${p2.omw.toFixed(1)}%</span>
+              <span class="vs-label">VS</span>
+              <button type="button" class="fighter-btn ${c2}" onclick="pickWinner(${idx}, ${p2.id})">
+                <span class="fighter-name">${esc(p2.name)}</span>
+                <span class="fighter-stat">${p2.wins}-${p2.losses}-${p2.byeWins} &bull; OMW ${p2.omw.toFixed(1)}%</span>
               </button>
             </div>
           </div>
         `;
-            }).join("");
-        }
+      }).join("");
+    }
 
-        function renderStandings() {
-            const tbody = document.getElementById("standingsBody");
-            const notice = document.getElementById("tiebreakNotice");
-            const sorted = getSortedStandings();
+    function renderLeaderboard() {
+      const body = document.getElementById("leaderboardBody");
+      const tieBanner = document.getElementById("tieBanner");
+      const sorted = getSortedPlayers();
 
-            if (state.lastTopTieShuffleNames.length >= 2 && !state.completed) {
-                notice.classList.remove("hidden");
-                notice.innerHTML = `<strong>Top Tie Randomization:</strong> Tied top players (<strong>${state.lastTopTieShuffleNames.map(escapeHtml).join(", ")}</strong>) had equal OMW% or WR% and were randomly ordered before Round ${state.currentRound}.`;
-            } else {
-                notice.classList.add("hidden");
-                notice.innerHTML = "";
-            }
+      if (tour.topTieNames.length >= 2 && !tour.finished) {
+        tieBanner.classList.remove("hidden");
+        tieBanner.innerHTML = `Top tie shuffled for Round ${tour.round}: <strong>${tour.topTieNames.map(esc).join(", ")}</strong>`;
+      } else {
+        tieBanner.classList.add("hidden");
+      }
 
-            tbody.innerHTML = sorted.map((p, index) => {
-                const rank = index + 1;
-                const rankClass = rank <= 3 ? `rank-${rank}` : "";
-                const wrDisplay = p.matchesPlayed === 0 ? "—" : `${p.winrate.toFixed(2)}%`;
-                const wrClass = p.matchesPlayed === 0
-                    ? "winrate-mid"
-                    : (p.winrate >= 75 ? "winrate-high" : (p.winrate > 0 ? "winrate-mid" : "winrate-low"));
-
-                return `
+      body.innerHTML = sorted.map((p, i) => {
+        const rank = i + 1;
+        const rClass = rank <= 3 ? `r${rank}` : "";
+        const wrText = p.matchesPlayed === 0 ? "—" : `${p.winrate.toFixed(2)}%`;
+        const wrClass = p.matchesPlayed === 0 ? "wr-mid" : (p.winrate >= 75 ? "wr-hi" : (p.winrate > 0 ? "wr-mid" : "wr-lo"));
+        return `
           <tr>
-            <td><span class="rank-pill ${rankClass}">${rank}</span></td>
-            <td><strong>${escapeHtml(p.name)}</strong></td>
+            <td><span class="rank-badge ${rClass}">${rank}</span></td>
+            <td><strong>${esc(p.name)}</strong></td>
             <td><strong>${p.wins}-${p.losses}-${p.byeWins}</strong></td>
             <td>${p.score}</td>
             <td>${p.matchesPlayed}</td>
             <td>${p.omw.toFixed(2)}%</td>
-            <td class="${wrClass}">${wrDisplay}</td>
+            <td class="${wrClass}">${wrText}</td>
           </tr>
         `;
-            }).join("");
-        }
+      }).join("");
+    }
 
-        function renderHistory() {
-            const container = document.getElementById("historyContainer");
-            if (state.history.length === 0) {
-                container.innerHTML = "";
-                return;
-            }
-
-            container.innerHTML = state.history.map(h => `
+    function renderHistory() {
+      const el = document.getElementById("historyList");
+      if (!tour.history.length) {
+        el.classList.add("hidden");
+        el.innerHTML = "";
+        return;
+      }
+      el.classList.remove("hidden");
+      el.innerHTML = tour.history.map(h => `
         <div class="history-round">
-          <h4>Round ${h.round} Results</h4>
-          ${h.matches.map(m => {
-                if (m.type === "bye") {
-                    return `<div class="history-item">&bull; <strong>${escapeHtml(m.playerName)}</strong> won by defeat (+1 pt, bye excluded from MP/WR)</div>`;
-                }
-                return `<div class="history-item">&bull; <strong>${escapeHtml(m.winnerName)}</strong> defeated ${escapeHtml(m.p1Name === m.winnerName ? m.p2Name : m.p1Name)} (+2 pts)</div>`;
-            }).join("")}
+          <h4>Round ${h.round}</h4>
+          ${h.items.map(it => it.bye
+            ? `<div class="history-line">&bull; <strong>${esc(it.name)}</strong> win by defeat (+1 pt)</div>`
+            : `<div class="history-line">&bull; <strong>${esc(it.winner)}</strong> over ${esc(it.loser)} (+2 pts)</div>`
+          ).join("")}
         </div>
       `).join("");
-        }
+    }
 
-        function escapeHtml(str) {
-            return String(str)
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;");
-        }
-    </script>
+    function esc(v) {
+      return String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    window.addEventListener("beforeunload", () => {
+      if (tour.active) saveCache();
+    });
+
+    initFromCacheOnLoad();
+  </script>
 </body>
-
 </html>
