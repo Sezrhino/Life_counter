@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport"
     content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Tournament Match Maker</title>
+  <title>Match Maker</title>
 
   <meta name="theme-color" content="#111827" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Match Maker" />
+  <meta name="apple-mobile-web-app-title" content="จับคู่แข่งขัน" />
 
   <link
     href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&family=Prompt:wght@300;400;500;700;900&family=Science+Gothic:wght@700;900&display=swap"
@@ -76,11 +76,11 @@
     }
 
     .brand-title {
-      font-family: 'Outfit', 'Prompt', sans-serif;
-      font-size: clamp(18px, 4.8vw, 24px);
-      font-weight: 900;
-      letter-spacing: 0.5px;
-      line-height: 1.15;
+      font-family: 'Prompt', 'Outfit', sans-serif;
+      font-size: clamp(18px, 4.8vw, 23px);
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      line-height: 1.2;
     }
 
     .brand-sub {
@@ -101,9 +101,9 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 11px;
+      padding: 6px 12px;
       border-radius: 999px;
-      font-family: 'Outfit', 'Prompt', sans-serif;
+      font-family: 'Prompt', 'Outfit', sans-serif;
       font-size: 12px;
       font-weight: 700;
       background: rgba(0, 0, 0, 0.4);
@@ -112,10 +112,10 @@
       white-space: nowrap;
     }
 
-    .pill-cached {
-      background: rgba(16, 185, 129, 0.16);
-      border-color: rgba(52, 211, 153, 0.45);
-      color: #a7f3d0;
+    .pill-warn {
+      background: rgba(249, 115, 22, 0.2);
+      border-color: rgba(251, 146, 60, 0.55);
+      color: #fed7aa;
     }
 
     .card {
@@ -137,10 +137,10 @@
     }
 
     .section-title {
-      font-family: 'Outfit', 'Prompt', sans-serif;
+      font-family: 'Prompt', 'Outfit', sans-serif;
       font-size: 17px;
       font-weight: 800;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
     }
 
     .rules-note {
@@ -150,12 +150,27 @@
       padding: 11px 13px;
       font-size: 12.5px;
       color: var(--text-muted);
-      line-height: 1.5;
+      line-height: 1.55;
       margin-bottom: 14px;
     }
 
     .rules-note strong {
       color: #fff;
+    }
+
+    .edit-notice {
+      background: rgba(249, 115, 22, 0.16);
+      border: 1px solid rgba(251, 146, 60, 0.48);
+      border-radius: 16px;
+      padding: 10px 13px;
+      font-size: 12.5px;
+      color: #ffedd5;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .preset-row {
@@ -170,7 +185,7 @@
       color: #fff;
       padding: 7px 12px;
       border-radius: 14px;
-      font-family: 'Outfit', 'Prompt', sans-serif;
+      font-family: 'Prompt', 'Outfit', sans-serif;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
@@ -264,6 +279,12 @@
       border: none;
     }
 
+    .btn-blue {
+      background: linear-gradient(135deg, #0284c7, #2894dd);
+      color: #fff;
+      border: none;
+    }
+
     .btn-danger {
       background: rgba(239, 68, 68, 0.18);
       border-color: rgba(248, 113, 113, 0.4);
@@ -301,13 +322,12 @@
     .match-meta {
       display: flex;
       justify-content: space-between;
-      font-family: 'Outfit', 'Prompt', sans-serif;
+      font-family: 'Prompt', 'Outfit', sans-serif;
       font-size: 11.5px;
       font-weight: 700;
       color: var(--text-muted);
       margin-bottom: 8px;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.3px;
     }
 
     .vs-grid {
@@ -352,7 +372,7 @@
     }
 
     .fighter-stat {
-      font-family: 'Outfit', 'Prompt', sans-serif;
+      font-family: 'Prompt', 'Outfit', sans-serif;
       font-size: 11.5px;
       color: var(--text-muted);
     }
@@ -412,11 +432,9 @@
     }
 
     th {
-      font-family: 'Outfit', 'Prompt', sans-serif;
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+      font-family: 'Prompt', 'Outfit', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
       color: var(--text-muted);
       background: rgba(255, 255, 255, 0.03);
     }
@@ -460,8 +478,8 @@
     }
 
     .history-round h4 {
-      font-family: 'Outfit', 'Prompt', sans-serif;
-      font-size: 12px;
+      font-family: 'Prompt', 'Outfit', sans-serif;
+      font-size: 12.5px;
       color: var(--accent-gold);
       margin-bottom: 4px;
     }
@@ -480,43 +498,42 @@
   <div class="app-shell">
     <div class="top-bar">
       <div>
-        <div class="brand-title">MATCH MAKER</div>
-        <div class="brand-sub">Tournament Rounds, W-L-B &amp; OMW%</div>
+        <div class="brand-title">Match Maker</div>
+        <div class="brand-sub">จัดตารางรอบแข่ง ตารางคะแนน W-L-B และ OMW%</div>
       </div>
       <div class="top-actions">
-        <span id="cachePill" class="pill pill-cached hidden">Cached</span>
-        <span id="statusPill" class="pill">Setup</span>
+        <span id="statusPill" class="pill">ตั้งค่า</span>
       </div>
     </div>
 
-    <!-- Setup View -->
+    <!-- หน้าตั้งค่าผู้เล่น -->
     <section id="setupView" class="card">
       <div class="section-head">
         <div class="section-title">PLAYERS SETUP</div>
         <div class="preset-row">
-          <button type="button" class="preset-chip" onclick="fillPreset(5)">5</button>
-          <button type="button" class="preset-chip" onclick="fillPreset(8)">8</button>
-          <button type="button" class="preset-chip" onclick="fillPreset(12)">12</button>
+          <button type="button" class="preset-chip" onclick="fillPreset(5)">5 คน</button>
+          <button type="button" class="preset-chip" onclick="fillPreset(8)">8 คน</button>
+          <button type="button" class="preset-chip" onclick="fillPreset(12)">12 คน</button>
         </div>
       </div>
 
       <div id="resumeBanner" class="resume-box hidden">
-        <span id="resumeText">Found saved tournament in cache.</span>
+        <span id="resumeText">พบข้อมูลการแข่งขันที่บันทึกไว้</span>
         <div class="preset-row">
-          <button type="button" class="btn btn-gold" style="padding:8px 12px;font-size:12px;" onclick="initFromCacheOnLoad()">Resume</button>
-          <button type="button" class="btn btn-danger" style="padding:8px 12px;font-size:12px;" onclick="discardCache()">Clear</button>
+          <button type="button" class="btn btn-gold" style="padding:8px 12px;font-size:12px;" onclick="initFromCacheOnLoad()">แข่งต่อ</button>
+          <button type="button" class="btn btn-danger" style="padding:8px 12px;font-size:12px;" onclick="discardCache()">ล้างข้อมูล</button>
         </div>
       </div>
 
       <div class="rules-note">
-        <strong>Rounds:</strong> <code>Math.ceil(Math.log2(N))</code> &bull;
-        <strong>R1:</strong> Random &bull;
-        <strong>R2+:</strong> Leaderboard &bull;
-        <strong>Pts:</strong> Win = <code>2</code>, Bye = <code>1</code> (no MP/WR impact), Loss = <code>0</code>.
-        Top ties with equal OMW% or WR% randomize before starting.
+        <strong>จำนวนรอบ:</strong> <code>Math.ceil(Math.log2(N))</code> &bull;
+        <strong>รอบที่ 1:</strong> สุ่มจับคู่ &bull;
+        <strong>รอบที่ 2+:</strong> เรียงตามอันดับคะแนน &bull;
+        <strong>คะแนน:</strong> ชนะ = <code>2</code>, ชนะบาย = <code>1</code> (ไม่คิดจำนวนแมตช์และอัตราชนะ), แพ้ = <code>0</code>.
+        หากอันดับบนสุดมีคะแนนเท่ากันและ OMW% หรืออัตราชนะเท่ากัน จะสุ่มลำดับใหม่ก่อนเริ่มรอบ
       </div>
 
-      <label for="playerNamesInput">Player Names (one per line or comma-separated)</label>
+      <label for="playerNamesInput">รายชื่อผู้เล่น ( ขึ้นบรรทัดใหม่ หรือ " , " )</label>
       <textarea id="playerNamesInput">Alice
 Bob
 Charlie
@@ -526,36 +543,43 @@ Eve</textarea>
       <div id="setupPreview" class="preview-bar"></div>
 
       <div class="btn-row">
-        <button type="button" class="btn btn-gold" onclick="startTournament()">Start Tournament</button>
+        <button type="button" class="btn btn-gold" onclick="startTournament()">เริ่มการแข่งขัน</button>
       </div>
     </section>
 
-    <!-- Active Tournament View -->
-    <section id="tournamentView" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+    <!-- หน้าการแข่งขัน -->
+    <section id="tournamentView" class="hidden" style="display:flex;flex-direction:column;gap:px;">
+         <div class="section-head">
+          <div class="section-title"></div>
+          <button type="button" class="btn btn-danger" style="padding:8px 12px;font-size:12px;" onclick="resetTournament()">เริ่มใหม่ / ล้างข้อมูล</button>
+        </div>
       <div class="card">
+        
         <div class="section-head">
-          <div id="roundTitle" class="section-title">Round 1</div>
+          <div id="roundTitle" class="section-title">รอบที่ 1</div>
           <span id="roundProgress" class="pill">0 / 0</span>
         </div>
 
+        <div id="editNotice" class="edit-notice hidden">
+          <span>กำลังดูและแก้ไขผลย้อนหลัง เมื่อกด "รอบถัดไป" ระบบจะคำนวณรอบถัดไปใหม่ตามผลที่แก้</span>
+        </div>
+
         <div id="roundDesc" class="rules-note" style="margin-bottom:12px;">
-          Tap a player card to record match win (+2 pts).
+          แตะที่ชื่อผู้เล่นเพื่อบันทึกผู้ชนะ (+2 คะแนน)
         </div>
 
         <div id="matchesList" class="match-stack"></div>
 
         <div class="btn-row">
-          <button type="button" id="nextRoundBtn" class="btn btn-gold" onclick="nextRound()" disabled>Next Round</button>
+          <button type="button" id="backRoundBtn" class="btn btn-blue" onclick="goBackRound()" disabled>&larr; ย้อนกลับ</button>
+          <button type="button" id="nextRoundBtn" class="btn btn-gold" onclick="nextRound()" disabled>รอบถัดไป</button>
         </div>
 
         <div id="historyList" class="history-list hidden"></div>
       </div>
 
       <div class="card">
-        <div class="section-head">
-          <div class="section-title">LEADERBOARD</div>
-          <button type="button" class="btn btn-danger" style="padding:8px 12px;font-size:12px;" onclick="resetTournament()">New / Reset</button>
-        </div>
+       
 
         <div id="tieBanner" class="tie-banner hidden"></div>
 
@@ -580,16 +604,21 @@ Eve</textarea>
   </div>
 
   <script>
-    const CACHE_KEY = "matchmaker_pwa_cache_v1";
+    const CACHE_KEY = "matchmaker_pwa_cache_v2";
 
+    // snapshots stores the state right after a round's matches were built (before picking winners),
+    // keyed by round number (1..totalRounds). Editing round R replays rounds 1..R cleanly.
     const tour = {
       active: false,
+      playerNames: [],
       players: [],
       totalRounds: 0,
       round: 0,
       matches: [],
       history: [],
+      snapshots: {},
       finished: false,
+      viewingPastRound: false,
       topTieNames: []
     };
 
@@ -597,9 +626,8 @@ Eve</textarea>
       if (!tour.active) return;
       try {
         localStorage.setItem(CACHE_KEY, JSON.stringify(tour));
-        document.getElementById("cachePill").classList.remove("hidden");
       } catch (e) {
-        console.warn("Cache save failed:", e);
+        console.warn("บันทึกแคชไม่สำเร็จ:", e);
       }
     }
 
@@ -621,24 +649,25 @@ Eve</textarea>
       try {
         localStorage.removeItem(CACHE_KEY);
       } catch (e) {}
-      document.getElementById("cachePill").classList.add("hidden");
       document.getElementById("resumeBanner").classList.add("hidden");
     }
 
     function applyCache(saved) {
       tour.active = true;
+      tour.playerNames = saved.playerNames || saved.players.map(p => p.name);
       tour.players = saved.players;
       tour.totalRounds = saved.totalRounds;
       tour.round = saved.round;
       tour.matches = saved.matches || [];
       tour.history = saved.history || [];
+      tour.snapshots = saved.snapshots || {};
       tour.finished = Boolean(saved.finished);
+      tour.viewingPastRound = Boolean(saved.viewingPastRound);
       tour.topTieNames = saved.topTieNames || [];
 
       recomputeStats();
       document.getElementById("setupView").classList.add("hidden");
       document.getElementById("tournamentView").classList.remove("hidden");
-      document.getElementById("cachePill").classList.remove("hidden");
       renderAll();
     }
 
@@ -663,15 +692,15 @@ Eve</textarea>
       const names = parseNames(document.getElementById("playerNamesInput").value);
       const el = document.getElementById("setupPreview");
       if (names.length < 2) {
-        el.innerHTML = `<span style="color:#fca5a5;">Enter at least 2 players.</span>`;
+        el.innerHTML = `<span style="color:#fca5a5;">กรุณากรอกรายชื่อผู้เล่นอย่างน้อย 2 คน</span>`;
         return;
       }
       const r = calcRounds(names.length);
-      const bye = names.length % 2 === 1 ? "Yes (+1 pt)" : "No";
+      const bye = names.length % 2 === 1 ? "มี (+1 คะแนน)" : "ไม่มี";
       el.innerHTML = `
-        <span>Players: <strong>${names.length}</strong></span>
-        <span>Rounds: <strong>${r}</strong></span>
-        <span>Bye: <strong>${bye}</strong></span>
+        <span>ผู้เล่น: <strong>${names.length} คน</strong></span>
+        <span>จำนวนรอบ: <strong>${r} รอบ</strong></span>
+        <span>WinByeDefeat: <strong>${bye}</strong></span>
       `;
     }
 
@@ -680,7 +709,7 @@ Eve</textarea>
 
     function fillPreset(count) {
       const pool = ["Alice", "Bob", "Charlie", "David", "Eve", "Frank", "Grace", "Heidi", "Ivan", "Judy", "Kevin", "Laura"];
-      document.getElementById("playerNamesInput").value = Array.from({ length: count }, (_, i) => pool[i] || `Player ${i + 1}`).join("\n");
+      document.getElementById("playerNamesInput").value = Array.from({ length: count }, (_, i) => pool[i] || `ผู้เล่น ${i + 1}`).join("\n");
       updatePreview();
     }
 
@@ -693,12 +722,8 @@ Eve</textarea>
       return copy;
     }
 
-    function startTournament() {
-      const names = parseNames(document.getElementById("playerNamesInput").value);
-      if (names.length < 2) return;
-
-      tour.active = true;
-      tour.players = names.map((name, idx) => ({
+    function createFreshPlayers(names) {
+      return names.map((name, idx) => ({
         id: idx + 1,
         name,
         score: 0,
@@ -710,11 +735,22 @@ Eve</textarea>
         omw: 0,
         winrate: 0
       }));
-      tour.totalRounds = calcRounds(tour.players.length);
+    }
+
+    function startTournament() {
+      const names = parseNames(document.getElementById("playerNamesInput").value);
+      if (names.length < 2) return;
+
+      tour.active = true;
+      tour.playerNames = names;
+      tour.players = createFreshPlayers(names);
+      tour.totalRounds = calcRounds(names.length);
       tour.round = 0;
       tour.matches = [];
       tour.history = [];
+      tour.snapshots = {};
       tour.finished = false;
+      tour.viewingPastRound = false;
       tour.topTieNames = [];
 
       document.getElementById("setupView").classList.add("hidden");
@@ -724,18 +760,21 @@ Eve</textarea>
 
     function resetTournament() {
       tour.active = false;
+      tour.playerNames = [];
       tour.players = [];
       tour.totalRounds = 0;
       tour.round = 0;
       tour.matches = [];
       tour.history = [];
+      tour.snapshots = {};
       tour.finished = false;
+      tour.viewingPastRound = false;
       tour.topTieNames = [];
 
       discardCache();
       document.getElementById("tournamentView").classList.add("hidden");
       document.getElementById("setupView").classList.remove("hidden");
-      document.getElementById("statusPill").textContent = "Setup";
+      document.getElementById("statusPill").textContent = "ตั้งค่า";
       updatePreview();
     }
 
@@ -772,6 +811,8 @@ Eve</textarea>
 
     function buildRound() {
       tour.round += 1;
+      tour.viewingPastRound = false;
+
       const ordered = tour.round === 1
         ? ((tour.topTieNames = []), shuffle(tour.players))
         : getSortedPlayers(true);
@@ -797,6 +838,145 @@ Eve</textarea>
       }
 
       tour.matches = roundMatches;
+
+      // Save snapshot right after pairing/bye for this round (before winners are chosen)
+      tour.snapshots[tour.round] = {
+        players: JSON.parse(JSON.stringify(tour.players)),
+        matches: JSON.parse(JSON.stringify(tour.matches)),
+        topTieNames: [...tour.topTieNames]
+      };
+
+      recomputeStats();
+      saveCache();
+      renderAll();
+    }
+
+    function applyMatchWinnerToState(match, winnerId) {
+      const p1 = findPlayer(match.p1);
+      const p2 = findPlayer(match.p2);
+
+      if (match.winnerId !== null) {
+        if (match.winnerId === winnerId) return;
+        const prevW = findPlayer(match.winnerId);
+        const prevL = prevW.id === p1.id ? p2 : p1;
+        prevW.score -= 2;
+        prevW.wins -= 1;
+        prevW.matchesPlayed -= 1;
+        prevW.records.pop();
+        prevL.losses -= 1;
+        prevL.matchesPlayed -= 1;
+        prevL.records.pop();
+      }
+
+      match.winnerId = winnerId;
+      const w = findPlayer(winnerId);
+      const l = w.id === p1.id ? p2 : p1;
+
+      w.score += 2;
+      w.wins += 1;
+      w.matchesPlayed += 1;
+      w.records.push({ oppId: l.id, won: true });
+
+      l.losses += 1;
+      l.matchesPlayed += 1;
+      l.records.push({ oppId: w.id, won: false });
+    }
+
+    // Replays rounds 1..(targetRound - 1) using stored match winners so editing a past round
+    // keeps earlier rounds intact while rebuilding subsequent rounds from the updated results.
+    function rebuildUpToRound(targetRound) {
+      tour.players = createFreshPlayers(tour.playerNames);
+      tour.history = [];
+      tour.round = 0;
+
+      for (let r = 1; r <= targetRound; r++) {
+        tour.round = r;
+        const snap = tour.snapshots[r];
+        if (!snap) return;
+
+        if (r === 1) {
+          tour.topTieNames = [];
+          const orderIds = snap.matches.flatMap(m => m.type === "bye" ? [m.pid] : [m.p1, m.p2]);
+          const orderedPlayers = orderIds.map(id => findPlayer(id));
+          const pairs = Math.floor(orderedPlayers.length / 2);
+          const rebuiltMatches = [];
+          for (let i = 0; i < pairs; i++) {
+            const oldM = snap.matches[i];
+            rebuiltMatches.push({
+              id: i + 1,
+              type: "match",
+              p1: orderedPlayers[i * 2].id,
+              p2: orderedPlayers[i * 2 + 1].id,
+              winnerId: oldM ? oldM.winnerId : null
+            });
+          }
+          if (orderedPlayers.length % 2 === 1) {
+            const byeP = orderedPlayers[orderedPlayers.length - 1];
+            byeP.score += 1;
+            byeP.byeWins += 1;
+            rebuiltMatches.push({ id: pairs + 1, type: "bye", pid: byeP.id });
+          }
+          tour.matches = rebuiltMatches;
+        } else {
+          const ordered = getSortedPlayers(true);
+          const pairs = Math.floor(ordered.length / 2);
+          const rebuiltMatches = [];
+          for (let i = 0; i < pairs; i++) {
+            const p1 = ordered[i * 2];
+            const p2 = ordered[i * 2 + 1];
+            const oldM = snap.matches.find(m => m.type === "match" && ((m.p1 === p1.id && m.p2 === p2.id) || (m.p1 === p2.id && m.p2 === p1.id)));
+            const validWinner = oldM && (oldM.winnerId === p1.id || oldM.winnerId === p2.id) ? oldM.winnerId : null;
+            rebuiltMatches.push({
+              id: i + 1,
+              type: "match",
+              p1: p1.id,
+              p2: p2.id,
+              winnerId: validWinner
+            });
+          }
+          if (ordered.length % 2 === 1) {
+            const byeP = ordered[ordered.length - 1];
+            byeP.score += 1;
+            byeP.byeWins += 1;
+            rebuiltMatches.push({ id: pairs + 1, type: "bye", pid: byeP.id });
+          }
+          tour.matches = rebuiltMatches;
+        }
+
+        if (r < targetRound) {
+          for (const m of tour.matches) {
+            if (m.type === "match" && m.winnerId !== null) {
+              applyMatchWinnerToState(m, m.winnerId);
+            }
+          }
+          tour.history.push(buildHistoryEntry(r, tour.matches));
+          recomputeStats();
+        }
+      }
+
+      tour.snapshots[targetRound] = {
+        players: JSON.parse(JSON.stringify(tour.players)),
+        matches: JSON.parse(JSON.stringify(tour.matches)),
+        topTieNames: [...tour.topTieNames]
+      };
+    }
+
+    function goBackRound() {
+      if (tour.finished) {
+        tour.finished = false;
+        tour.viewingPastRound = tour.totalRounds > 1;
+        rebuildUpToRound(tour.totalRounds);
+        recomputeStats();
+        saveCache();
+        renderAll();
+        return;
+      }
+
+      if (tour.round <= 1) return;
+
+      const prevRound = tour.round - 1;
+      tour.viewingPastRound = true;
+      rebuildUpToRound(prevRound);
       recomputeStats();
       saveCache();
       renderAll();
@@ -809,34 +989,13 @@ Eve</textarea>
     function pickWinner(idx, winnerId) {
       const m = tour.matches[idx];
       if (!m || m.type !== "match") return;
-      const p1 = findPlayer(m.p1);
-      const p2 = findPlayer(m.p2);
 
-      if (m.winnerId !== null) {
-        if (m.winnerId === winnerId) return;
-        const prevW = findPlayer(m.winnerId);
-        const prevL = prevW.id === p1.id ? p2 : p1;
-        prevW.score -= 2;
-        prevW.wins -= 1;
-        prevW.matchesPlayed -= 1;
-        prevW.records.pop();
-        prevL.losses -= 1;
-        prevL.matchesPlayed -= 1;
-        prevL.records.pop();
-      }
-
-      m.winnerId = winnerId;
-      const w = findPlayer(winnerId);
-      const l = w.id === p1.id ? p2 : p1;
-
-      w.score += 2;
-      w.wins += 1;
-      w.matchesPlayed += 1;
-      w.records.push({ oppId: l.id, won: true });
-
-      l.losses += 1;
-      l.matchesPlayed += 1;
-      l.records.push({ oppId: w.id, won: false });
+      applyMatchWinnerToState(m, winnerId);
+      tour.snapshots[tour.round] = {
+        players: JSON.parse(JSON.stringify(tour.players)),
+        matches: JSON.parse(JSON.stringify(tour.matches)),
+        topTieNames: [...tour.topTieNames]
+      };
 
       recomputeStats();
       saveCache();
@@ -886,18 +1045,31 @@ Eve</textarea>
       }
     }
 
-    function nextRound() {
-      if (tour.matches.some(m => m.type === "match" && m.winnerId === null)) return;
-
-      tour.history.push({
-        round: tour.round,
-        items: tour.matches.map(m => {
+    function buildHistoryEntry(roundNum, roundMatches) {
+      return {
+        round: roundNum,
+        items: roundMatches.map(m => {
           if (m.type === "bye") return { bye: true, name: findPlayer(m.pid).name };
           const w = findPlayer(m.winnerId);
           const l = findPlayer(m.winnerId === m.p1 ? m.p2 : m.p1);
           return { bye: false, winner: w.name, loser: l.name };
         })
-      });
+      };
+    }
+
+    function nextRound() {
+      if (tour.matches.some(m => m.type === "match" && m.winnerId === null)) return;
+
+      // Clear any future snapshots beyond the current round when advancing/re-advancing
+      for (const key of Object.keys(tour.snapshots)) {
+        if (Number(key) > tour.round) {
+          delete tour.snapshots[key];
+        }
+      }
+
+      tour.history = tour.history.filter(h => h.round < tour.round);
+      tour.history.push(buildHistoryEntry(tour.round, tour.matches));
+      tour.viewingPastRound = false;
 
       if (tour.round >= tour.totalRounds) {
         tour.finished = true;
@@ -911,8 +1083,8 @@ Eve</textarea>
     function renderAll() {
       const statusPill = document.getElementById("statusPill");
       statusPill.textContent = tour.finished
-        ? `Done (${tour.totalRounds}R)`
-        : `R${tour.round}/${tour.totalRounds}`;
+        ? `จบการแข่งขัน (${tour.totalRounds} รอบ)`
+        : `รอบ ${tour.round}/${tour.totalRounds}`;
 
       renderMatches();
       renderLeaderboard();
@@ -923,34 +1095,48 @@ Eve</textarea>
       const title = document.getElementById("roundTitle");
       const prog = document.getElementById("roundProgress");
       const desc = document.getElementById("roundDesc");
+      const editNotice = document.getElementById("editNotice");
       const list = document.getElementById("matchesList");
+      const backBtn = document.getElementById("backRoundBtn");
       const nextBtn = document.getElementById("nextRoundBtn");
 
       if (tour.finished) {
         const champ = getSortedPlayers()[0];
-        title.textContent = "FINAL STANDINGS";
-        prog.textContent = "Completed";
-        desc.innerHTML = `Winner: <strong>${esc(champ.name)}</strong> (${champ.wins}-${champ.losses}-${champ.byeWins} &bull; ${champ.score} pts &bull; OMW ${champ.omw.toFixed(2)}%)`;
+        title.textContent = "สรุปผลการแข่งขัน";
+        prog.textContent = "เสร็จสิ้น";
+        editNotice.classList.add("hidden");
+        desc.innerHTML = `ผู้ชนะเลิศ: <strong>${esc(champ.name)}</strong> (${champ.wins}-${champ.losses}-${champ.byeWins} &bull; ${champ.score} คะแนน &bull; OMW ${champ.omw.toFixed(2)}%)`;
         list.innerHTML = "";
+        backBtn.disabled = false;
+        backBtn.textContent = "← แก้ไขรอบล่าสุด";
         nextBtn.disabled = true;
         return;
       }
 
-      title.textContent = tour.round === 1 ? "ROUND 1 (RANDOM)" : `ROUND ${tour.round}`;
+      backBtn.textContent = "← ย้อนกลับ";
+      backBtn.disabled = tour.round <= 1;
+
+      if (tour.viewingPastRound) {
+        editNotice.classList.remove("hidden");
+      } else {
+        editNotice.classList.add("hidden");
+      }
+
+      title.textContent = tour.round === 1 ? "รอบที่ 1 (สุ่มจับคู่)" : `รอบที่ ${tour.round}`;
       const reg = tour.matches.filter(m => m.type === "match");
       const done = reg.filter(m => m.winnerId !== null).length;
       prog.textContent = `${done} / ${reg.length}`;
-      desc.textContent = "Tap a player card to record match win (+2 pts).";
+      desc.textContent = "แตะที่ชื่อผู้เล่นเพื่อบันทึกหรือแก้ไขผู้ชนะ (+2 คะแนน)";
       nextBtn.disabled = done < reg.length;
-      nextBtn.textContent = tour.round === tour.totalRounds ? "Finish" : "Next Round";
+      nextBtn.textContent = tour.round === tour.totalRounds ? "จบการแข่งขัน" : "รอบถัดไป";
 
       list.innerHTML = tour.matches.map((m, idx) => {
         if (m.type === "bye") {
           const p = findPlayer(m.pid);
           return `
             <div class="bye-box">
-              <div><strong>${esc(p.name)}</strong> &mdash; Win by Defeat</div>
-              <span class="pill">+1 Pt</span>
+              <div><strong>${esc(p.name)}</strong> &mdash; ชนะบาย</div>
+              <span class="pill">+1 คะแนน</span>
             </div>
           `;
         }
@@ -961,8 +1147,8 @@ Eve</textarea>
         return `
           <div class="match-box">
             <div class="match-meta">
-              <span>Match #${m.id}</span>
-              <span>${m.winnerId ? "Recorded" : "Pick Winner"}</span>
+              <span>คู่ที่ ${m.id}</span>
+              <span>${m.winnerId ? "บันทึกผลแล้ว" : "เลือกผู้ชนะ"}</span>
             </div>
             <div class="vs-grid">
               <button type="button" class="fighter-btn ${c1}" onclick="pickWinner(${idx}, ${p1.id})">
@@ -987,7 +1173,7 @@ Eve</textarea>
 
       if (tour.topTieNames.length >= 2 && !tour.finished) {
         tieBanner.classList.remove("hidden");
-        tieBanner.innerHTML = `Top tie shuffled for Round ${tour.round}: <strong>${tour.topTieNames.map(esc).join(", ")}</strong>`;
+        tieBanner.innerHTML = `สุ่มลำดับผู้เล่นอันดับบนที่มีผลเท่ากันในรอบที่ ${tour.round}: <strong>${tour.topTieNames.map(esc).join(", ")}</strong>`;
       } else {
         tieBanner.classList.add("hidden");
       }
@@ -1021,10 +1207,10 @@ Eve</textarea>
       el.classList.remove("hidden");
       el.innerHTML = tour.history.map(h => `
         <div class="history-round">
-          <h4>Round ${h.round}</h4>
+          <h4>รอบที่ ${h.round}</h4>
           ${h.items.map(it => it.bye
-            ? `<div class="history-line">&bull; <strong>${esc(it.name)}</strong> win by defeat (+1 pt)</div>`
-            : `<div class="history-line">&bull; <strong>${esc(it.winner)}</strong> over ${esc(it.loser)} (+2 pts)</div>`
+            ? `<div class="history-line">&bull; <strong>${esc(it.name)}</strong> ชนะบาย (+1 คะแนน)</div>`
+            : `<div class="history-line">&bull; <strong>${esc(it.winner)}</strong> ชนะ ${esc(it.loser)} (+2 คะแนน)</div>`
           ).join("")}
         </div>
       `).join("");
