@@ -25,8 +25,8 @@
             --p1-bg: #ff0505;
             --p2-bg: #2894dd;
             --text-color: #ffffff;
-            --mana-active: #ffffff;
-            --mana-inactive: rgba(255, 255, 255, 0.15);
+            --AETHER-active: #ffffff;
+            --AETHER-inactive: rgba(255, 255, 255, 0.15);
             --glass-bg: rgba(255, 255, 255, 0.15);
             --glass-border: rgba(255, 255, 255, 0.25);
             --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.15);
@@ -68,13 +68,13 @@
         }
 
         .p2-zone {
-            background: var(--p2-bg);
+            background: linear-gradient(0, rgba(255, 255, 255, 0.2) 0%, rgba(0, 0, 0, 0.15) 100%), var(--p2-bg);
             transform: rotate(180deg);
             border-bottom: 2px solid rgba(255, 255, 255, 0.2);
         }
 
         .p1-zone {
-            background: var(--p1-bg);
+            background: linear-gradient(0deg, rgba(255, 255, 255, 0.2) 0%, rgba(0, 0, 0, 0.15) 100%), var(--p1-bg);
         }
 
         @keyframes zone-pulse-damage {
@@ -262,7 +262,7 @@
             align-items: center;
             justify-content: center;
             pointer-events: none;
-            width: 200px;
+            width: 350px;
         }
 
         .life-text {
@@ -325,12 +325,12 @@
         }
 
         .life-text.glow-damage {
-            color: #ffd6d6;
+            color: #ff9999;
             text-shadow: 0 0 18px rgba(255, 75, 75, 0.85), 0 0 38px rgba(220, 38, 38, 0.55), 0 8px 25px rgba(0, 0, 0, 0.25);
         }
 
         .life-text.glow-heal {
-            color: #d8fff0;
+            color: #4fffbc;
             text-shadow: 0 0 18px rgba(52, 211, 153, 0.85), 0 0 38px rgba(16, 185, 129, 0.55), 0 8px 25px rgba(0, 0, 0, 0.25);
         }
 
@@ -424,7 +424,7 @@
         }
 
         .max-hp-text {
-            font-size: 13px;
+            font-size: 18px;
             color: rgba(255, 255, 255, 0.9);
             font-weight: 500;
             font-family: 'Outfit', sans-serif;
@@ -432,7 +432,7 @@
         }
 
         /* AETHER PANEL */
-        .mana-panel {
+        .AETHER-panel {
             position: relative;
             z-index: 10;
             display: flex;
@@ -448,14 +448,14 @@
             max-width: 90%;
         }
 
-        .mana-row-top {
+        .AETHER-row-top {
             display: flex;
             justify-content: center;
             width: 100%;
             margin-bottom: 2px;
         }
 
-        .mana-reset-btn {
+        .AETHER-reset-btn {
             background: transparent;
             border: none;
             color: rgba(255, 255, 255, 0.9);
@@ -465,7 +465,7 @@
             letter-spacing: 1px;
         }
 
-        .mana-track-container {
+        .AETHER-track-container {
             display: flex;
             align-items: center;
             gap: 15px;
@@ -473,7 +473,7 @@
             justify-content: space-between;
         }
 
-        .subtle-mana-btn {
+        .subtle-AETHER-btn {
             background: none;
             border: none;
             color: rgba(255, 255, 255, 0.8);
@@ -484,7 +484,7 @@
             line-height: 1;
         }
 
-        .mana-track {
+        .AETHER-track {
             display: flex;
             gap: 14px;
             justify-content: center;
@@ -494,23 +494,75 @@
             max-width: 220px;
         }
 
-        .mana-node {
-            width: clamp(24px, 8vmin, 30px);
-            height: clamp(24px, 8vmin, 30px);
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.6));
-            border-radius: 4px;
-            cursor: pointer;
-            transform: rotate(45deg);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), inset 0 2px 4px rgba(255, 255, 255, 1);
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
+       .AETHER-node {
+    --size: clamp(24px, 8vmin, 30px);
+    --color: #ffffff;
+    --glow: rgba(160, 230, 255, 0.8);
 
-        .mana-node.used {
-            background: rgba(255, 255, 255, 0.15);
-            transform: rotate(45deg) scale(0.75);
-            box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.4);
-            opacity: 0.8;
-        }
+    width: var(--size);
+    height: calc(var(--size) * 1.5);
+    background-color: var(--color);
+
+    --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 150'%3E%3Cpolygon points='46,0 46,34 18,68 0,68'/%3E%3Cpolygon points='54,0 100,68 82,68 54,34'/%3E%3Cpolygon points='82,82 100,82 54,150 54,116'/%3E%3Cpolygon points='18,82 46,116 46,150 0,82'/%3E%3Cpolygon points='50,42 73,75 50,108 27,75'/%3E%3C/svg%3E");
+    -webkit-mask: var(--shape) no-repeat center / contain;
+    mask: var(--shape) no-repeat center / contain;
+
+    /* Smooth transitions when toggling the .used class */
+    transition: 
+        transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+        background-color 0.4s ease,
+        opacity 0.4s ease,
+        filter 0.4s ease;
+
+    /* Subtle idle levitation and energy pulse */
+    animation: aether-idle 3s ease-in-out infinite;
+    will-change: transform, opacity;
+}
+
+/* Optional: Hover reaction for interactive nodes */
+.AETHER-node:not(.used):hover {
+    transform: scale(1.12);
+    filter: brightness(1.2);
+}
+
+.AETHER-node.used {
+    background-color: rgba(255, 255, 255, 0.15);
+    opacity: 0.8;
+    
+    /* Stop idle animation and play the discharge animation */
+    animation: aether-consume 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Idle floating & breathing effect */
+@keyframes aether-idle {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(-4px) scale(1.04);
+        opacity: 0.88;
+    }
+}
+
+/* Flash, rotate, and shrink into depleted state */
+@keyframes aether-consume {
+    0% {
+        transform: rotate(0deg) scale(1);
+        background-color: var(--color);
+        opacity: 1;
+    }
+    35% {
+        transform: rotate(35deg) scale(1.25);
+        background-color: #ffffff;
+        opacity: 1;
+    }
+    100% {
+        transform: rotate(90deg) scale(0.75);
+        background-color: rgba(255, 255, 255, 0.15);
+        opacity: 0.8;
+    }
+}
 
         .center-btn {
             position: absolute;
@@ -587,6 +639,49 @@
         .edge-timer-bar.pos-right {
             right: 10px;
             left: auto;
+        }
+
+        /* Timer Size Variants */
+        .edge-timer-bar.size-sm {
+            padding: 8px 6px;
+            gap: 5px;
+            border-radius: 16px;
+        }
+
+        .edge-timer-bar.size-sm .edge-timer-digits {
+            font-size: 15px;
+        }
+
+        .edge-timer-bar.size-sm .edge-timer-status {
+            font-size: 9px;
+        }
+
+        .edge-timer-bar.size-md {
+            padding: 12px 8px;
+            gap: 8px;
+            border-radius: 20px;
+        }
+
+        .edge-timer-bar.size-md .edge-timer-digits {
+            font-size: 20px;
+        }
+
+        .edge-timer-bar.size-md .edge-timer-status {
+            font-size: 10px;
+        }
+
+        .edge-timer-bar.size-lg {
+            padding: 16px 12px;
+            gap: 10px;
+            border-radius: 24px;
+        }
+
+        .edge-timer-bar.size-lg .edge-timer-digits {
+            font-size: 28px;
+        }
+
+        .edge-timer-bar.size-lg .edge-timer-status {
+            font-size: 13px;
         }
 
         .edge-timer-digits {
@@ -830,6 +925,14 @@
             margin-bottom: 18px;
         }
 
+        .size-selector {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            width: 100%;
+            margin-bottom: 18px;
+        }
+
         .side-btn {
             background: rgba(255, 255, 255, 0.07);
             border: 1px solid rgba(255, 255, 255, 0.15);
@@ -1023,14 +1126,14 @@
             </div>
         </div>
 
-        <div class="mana-panel" id="mana-panel-2">
-            <div class="mana-row-top">
-                <button class="mana-reset-btn" onclick="resetMana(2)">↻ REFRESH AETHER</button>
+        <div class="AETHER-panel" id="AETHER-panel-2">
+            <div class="AETHER-row-top">
+                <button class="AETHER-reset-btn" onclick="resetMana(2)">↻ REFRESH AETHER</button>
             </div>
-            <div class="mana-track-container">
-                <button class="subtle-mana-btn" onclick="changeMaxMana(2, -1)">-</button>
-                <div class="mana-track" id="p2-mana-track"></div>
-                <button class="subtle-mana-btn" onclick="changeMaxMana(2, 1)">+</button>
+            <div class="AETHER-track-container">
+                <button class="subtle-AETHER-btn" onclick="changeMaxMana(2, -1)">-</button>
+                <div class="AETHER-track" id="p2-AETHER-track"></div>
+                <button class="subtle-AETHER-btn" onclick="changeMaxMana(2, 1)">+</button>
             </div>
         </div>
     </div>
@@ -1043,7 +1146,7 @@
     </div>
 
     <!-- Vertical Edge Countdown Timer Bar -->
-    <div class="edge-timer-bar pos-left paused" id="edge-timer-bar" onclick="toggleTimerPause()">
+    <div class="edge-timer-bar pos-left size-md paused" id="edge-timer-bar" onclick="toggleTimerPause()">
         <span class="edge-timer-status" id="edge-timer-status">▶</span>
         <span class="edge-timer-digits" id="edge-timer-digits">30:00</span>
     </div>
@@ -1071,14 +1174,14 @@
             </div>
         </div>
 
-        <div class="mana-panel" id="mana-panel-1">
-            <div class="mana-row-top">
-                <button class="mana-reset-btn" onclick="resetMana(1)">↻ REFRESH AETHER</button>
+        <div class="AETHER-panel" id="AETHER-panel-1">
+            <div class="AETHER-row-top">
+                <button class="AETHER-reset-btn" onclick="resetMana(1)">↻ REFRESH AETHER</button>
             </div>
-            <div class="mana-track-container">
-                <button class="subtle-mana-btn" onclick="changeMaxMana(1, -1)">-</button>
-                <div class="mana-track" id="p1-mana-track"></div>
-                <button class="subtle-mana-btn" onclick="changeMaxMana(1, 1)">+</button>
+            <div class="AETHER-track-container">
+                <button class="subtle-AETHER-btn" onclick="changeMaxMana(1, -1)">-</button>
+                <div class="AETHER-track" id="p1-AETHER-track"></div>
+                <button class="subtle-AETHER-btn" onclick="changeMaxMana(1, 1)">+</button>
             </div>
         </div>
     </div>
@@ -1097,7 +1200,8 @@
             </button>
             <button class="menu-btn" onclick="openModal('color-modal')"> 🎨 เปลี่ยนสีเพลย์แมต </button>
             <button class="menu-btn" onclick="restartGame()" style="color: #fca5a5;"> 🔄 เริ่มเกมใหม่ทั้งหมด </button>
-            <button class="menu-btn" onclick="window.location.href='matchmaker.html'" style="color: #ee9f9f;"> 🏆 Match Maker </button>
+            <button class="menu-btn" onclick="window.location.href='matchmaker.html'" style="color: #ee9f9f;"> 🏆 Match
+                Maker </button>
 
             <button class="close" onclick="closeModal('menu-modal')">Close Menu</button>
         </div>
@@ -1140,8 +1244,16 @@
                 </button>
             </div>
 
+            <!-- Timer Size Selector -->
+            <div class="side-selector-label">ขนาดของตัวจับเวลา (Timer Size)</div>
+            <div class="size-selector">
+                <button type="button" class="side-btn" id="size-btn-sm" onclick="selectTimerSize('sm')">เล็ก</button>
+                <button type="button" class="side-btn active" id="size-btn-md" onclick="selectTimerSize('md')">กลาง</button>
+                <button type="button" class="side-btn" id="size-btn-lg" onclick="selectTimerSize('lg')">ใหญ่</button>
+            </div>
+
             <!-- Start / Apply Button -->
-            <button class="menu-btn highlight" onclick="applyAndStartTimer()"> ▶ เริ่มนับถอยหลัง (Start Timer) </button>
+            <button class="menu-btn highlight" onclick="applyAndStartTimer()"> ▶ แสดงตัวจับเวลา (Show Timer) </button>
 
             <!-- Secondary Controls -->
             <div class="timer-action-row">
@@ -1213,6 +1325,7 @@
             configuredSeconds: 1800, // default 30:00
             remainingSeconds: 1800,
             side: 'left',            // 'left' | 'right'
+            size: 'md',              // 'sm' | 'md' | 'lg'
             isRunning: false,
             intervalId: null
         };
@@ -1239,6 +1352,24 @@
             bar.style.left = bar.style.right = bar.style.top = bar.style.transform = '';
         }
 
+        function selectTimerSize(size) {
+            timerState.size = size;
+            ['sm', 'md', 'lg'].forEach(s => {
+                document.getElementById(`size-btn-${s}`).classList.toggle('active', s === size);
+            });
+
+            const bar = document.getElementById('edge-timer-bar');
+            bar.classList.remove('size-sm', 'size-md', 'size-lg');
+            bar.classList.add(`size-${size}`);
+
+            if (bar.style.transform === 'none') {
+                const maxL = Math.max(0, window.innerWidth - bar.offsetWidth);
+                const maxT = Math.max(0, window.innerHeight - bar.offsetHeight);
+                bar.style.left = Math.max(0, Math.min(maxL, parseFloat(bar.style.left) || 0)) + 'px';
+                bar.style.top = Math.max(0, Math.min(maxT, parseFloat(bar.style.top) || 0)) + 'px';
+            }
+        }
+
         /* --- DRAGGABLE TIMER --- */
         (function initTimerDrag() {
             const bar = document.getElementById('edge-timer-bar');
@@ -1259,7 +1390,6 @@
                 if (!moved) {
                     moved = true;
                     bar.classList.add('dragging');
-                    // switch from CSS-anchored position to explicit coordinates
                     bar.style.transform = 'none';
                     bar.style.right = 'auto';
                 }
@@ -1279,7 +1409,6 @@
             bar.addEventListener('pointerup', end);
             bar.addEventListener('pointercancel', end);
 
-            // swallow the click that follows a drag so it doesn't toggle pause
             bar.addEventListener('click', e => {
                 if (moved) { e.stopImmediatePropagation(); e.preventDefault(); }
             }, true);
@@ -1354,13 +1483,13 @@
             timerState.remainingSeconds = total;
 
             selectTimerSide(timerState.side);
+            selectTimerSize(timerState.size);
 
             const bar = document.getElementById('edge-timer-bar');
             bar.classList.add('visible');
 
             closeModal('timer-modal');
             closeModal('menu-modal');
-
         }
 
         function resetTimerToConfigured() {
@@ -1503,11 +1632,11 @@
         }
 
         function renderMana(p) {
-            const track = document.getElementById(`p${p}-mana-track`);
+            const track = document.getElementById(`p${p}-AETHER-track`);
             track.innerHTML = '';
             for (let i = 0; i < state[p].maxMana; i++) {
                 const node = document.createElement('div');
-                node.className = 'mana-node';
+                node.className = 'AETHER-node';
                 node.onclick = function () {
                     this.classList.toggle('used');
                 };
@@ -1521,8 +1650,8 @@
         }
 
         function resetMana(p) {
-            const nodes = document.querySelectorAll(`#p${p}-mana-track .mana-node`);
-            nodes.forEach(node => node.classList.remove('used'));
+            const nodes = document.querySelectorAll(`#p${p}-AETHER-track .AETHER-node`);
+            renderMana(p);
         }
 
         function setPlayerColor(p, color) {
@@ -1546,6 +1675,7 @@
                 if (!modal.classList.contains('show')) modal.style.display = 'none';
             }, 400);
         }
+
         function whoGoesFirst() {
             closeModal('menu-modal');
             document.body.style.pointerEvents = "none";
@@ -1583,12 +1713,16 @@
             document.getElementById("p2-bg").style.filter = "";
             document.getElementById(`p${winner}-first-text`).classList.add("show");
             document.getElementById(`p${loser}-bg`).style.filter = "brightness(0.4) grayscale(0.6)";
-
             resetMana(winner);
             resetMana(loser);
             resetHP();
 
-            let winnerNodes = document.querySelectorAll(`#p${winner}-mana-track .mana-node`);
+            state[winner].maxMana = 3;
+            state[loser].maxMana = 3;
+            renderMana(winner);
+            renderMana(loser);
+
+            let winnerNodes = document.querySelectorAll(`#p${winner}-AETHER-track .AETHER-node`);
             for (let i = 1; i < winnerNodes.length; i++) {
                 winnerNodes[i].classList.add('used');
             }
@@ -1597,6 +1731,8 @@
                 document.body.style.pointerEvents = "auto";
                 document.getElementById(`p${winner}-first-text`).classList.remove("show");
                 document.getElementById(`p${loser}-bg`).style.filter = "";
+                document.getElementById("p1-first-text").classList.remove("show");
+                document.getElementById("p2-first-text").classList.remove("show");
             }, 1250);
         }
 
@@ -1646,6 +1782,7 @@
                 }, 1000);
             }
         }
+
         function resetHP() {
             [1, 2].forEach(p => {
                 state[p].life = 30;
@@ -1655,6 +1792,7 @@
                 syncLowHpState(p);
             });
         }
+
         function restartGame() {
             [1, 2].forEach(p => {
                 state[p].plus = 0;
@@ -1672,3 +1810,5 @@
         renderMana(2);
     </script>
 </body>
+
+</html>
